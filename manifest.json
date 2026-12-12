@@ -1,9 +1,10 @@
 {
-  "id": "document-review",
-  "name": "Document Review",
-  "version": "0.1.0",
-  "minAppVersion": "1.15.0",
-  "description": "",
-  "author": "Macavity",
-  "isDesktopOnly": true
+	"id": "document-review",
+	"name": "Document Review",
+	"version": "0.1.0",
+	"minAppVersion": "1.15.0",
+	"description": "Compare two versions of a Markdown note side by side, rendered.",
+	"author": "Macavity",
+	"authorUrl": "https://github.com/Macavity",
+	"isDesktopOnly": true
 }

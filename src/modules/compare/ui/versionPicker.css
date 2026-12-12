@@ -1,0 +1,21 @@
+/* Version pickers in the column headers */
+.doc-review-version-picker {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.doc-review-version-picker__select {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    font-size: var(--font-ui-small);
+    height: 26px;
+}
+
+.doc-review-version-picker__hint {
+    font-weight: 400;
+    color: var(--text-faint);
+    white-space: nowrap;
+}

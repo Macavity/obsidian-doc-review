@@ -1,0 +1,43 @@
+/* Compare modal: large, movable, resizable */
+.doc-review-modal {
+    width: 96vw;
+    max-width: none;
+    height: 92vh;
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+    resize: both;
+    overflow: hidden;
+    min-width: 600px;
+    min-height: 360px;
+}
+
+.doc-review-modal .doc-review-modal__title {
+    cursor: move;
+    user-select: none;
+}
+
+.doc-review-modal.doc-review-modal--moved {
+    position: fixed;
+    margin: 0;
+    left: var(--doc-review-modal-left);
+    top: var(--doc-review-modal-top);
+}
+
+.doc-review-modal.doc-review-modal--maximized {
+    position: fixed;
+    margin: 0;
+    left: 0;
+    top: 0;
+    width: 100vw !important;
+    height: 100vh !important;
+    border-radius: 0;
+    resize: none;
+}
+
+.doc-review-modal__content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}

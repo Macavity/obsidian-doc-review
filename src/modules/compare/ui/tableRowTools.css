@@ -1,0 +1,27 @@
+/* Revert button for one table row, beside the hovered row */
+.doc-review-row-tools {
+    position: absolute;
+    left: 1px;
+    top: var(--doc-review-row-tools-top, 0);
+    display: none;
+    flex-direction: column;
+    gap: 1px;
+    z-index: 3;
+}
+
+.doc-review-row-tools.is-on {
+    display: flex;
+}
+
+.doc-review-row-tools button {
+    width: 19px;
+    height: 17px;
+    padding: 0;
+    font-size: 10px;
+    line-height: 1;
+    opacity: 0.8;
+}
+
+.doc-review-row-tools button:hover {
+    opacity: 1;
+}

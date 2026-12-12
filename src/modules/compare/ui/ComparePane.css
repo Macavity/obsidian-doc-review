@@ -1,0 +1,7 @@
+/* Separate window */
+.doc-review-pane {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 12px;
+    overflow: hidden;
+}

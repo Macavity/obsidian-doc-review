@@ -1,0 +1,207 @@
+/* Comparison: toolbar, column headers and rows of two rendered columns */
+.doc-review-compare {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.doc-review-compare__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    align-items: center;
+    padding-bottom: 8px;
+    font-size: var(--font-ui-small);
+    color: var(--text-muted);
+}
+
+.doc-review-compare__toggle {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    cursor: pointer;
+}
+
+.doc-review-compare__navigation {
+    display: inline-flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.doc-review-compare__header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+    font-weight: 600;
+    font-size: var(--font-ui-small);
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--background-modifier-border);
+    padding: 4px 12px;
+}
+
+.doc-review-compare__body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    position: relative;
+}
+
+.doc-review-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+    position: relative;
+    border-left: 3px solid transparent;
+}
+
+.doc-review-row__cell {
+    position: relative;
+    min-width: 0;
+    padding: 0 12px 0 22px;
+}
+
+.doc-review-row__cell .doc-review-row__markdown {
+    height: auto;
+    overflow: auto visible;
+    padding: 4px 0;
+    font-size: var(--font-text-size);
+    font-family: var(--font-text);
+    line-height: var(--line-height-normal);
+    user-select: text;
+    scrollbar-width: thin;
+}
+
+.doc-review-row__cell .doc-review-row__markdown > *:first-child {
+    margin-top: 2px;
+}
+
+.doc-review-row__cell .doc-review-row__markdown > *:last-child {
+    margin-bottom: 2px;
+}
+
+.doc-review-row--changed,
+.doc-review-row--added,
+.doc-review-row--deleted {
+    border-left-color: var(--interactive-accent);
+}
+
+.doc-review-row--changed > .doc-review-row__cell,
+.doc-review-row--added > .doc-review-row__cell--right,
+.doc-review-row--deleted > .doc-review-row__cell--left {
+    background: var(--background-secondary);
+}
+
+.doc-review-row--format > .doc-review-row__cell {
+    background: var(--background-secondary-alt);
+}
+
+.doc-review-row__cell--empty {
+    background: repeating-linear-gradient(135deg, transparent 0 6px, var(--background-modifier-border) 6px 7px);
+    opacity: 0.6;
+}
+
+.doc-review-row__number {
+    position: absolute;
+    right: 4px;
+    bottom: 2px;
+    font-size: 11px;
+    color: var(--text-faint);
+}
+
+.doc-review-fold {
+    text-align: center;
+    font-size: var(--font-ui-smaller);
+    color: var(--text-faint);
+    padding: 3px;
+    cursor: pointer;
+    border-top: 1px dashed var(--background-modifier-border);
+    border-bottom: 1px dashed var(--background-modifier-border);
+}
+
+.doc-review-fold:hover {
+    color: var(--text-accent);
+    background: var(--background-modifier-hover);
+}
+
+.doc-review-row--flash {
+    outline: 2px solid var(--interactive-accent);
+    outline-offset: -2px;
+    transition: outline 0.3s;
+}
+
+/* Word-level marks: the left column only marks removals, the right column only additions */
+span.doc-review-removed {
+    background: rgb(var(--color-red-rgb), 0.22);
+    text-decoration: line-through;
+    text-decoration-color: var(--color-red);
+    border-radius: 2px;
+}
+
+span.doc-review-added {
+    background: rgb(var(--color-green-rgb), 0.25);
+    border-radius: 2px;
+}
+
+/* Wide content: tables at content width, diagrams at natural size, scrolling inside the column ("Fit wide content" turns this off) */
+.doc-review-compare__body:not(.doc-review-compare__body--fitted) .doc-review-row__markdown table {
+    width: max-content;
+    min-width: 100%;
+    max-width: none;
+}
+
+.doc-review-compare__body:not(.doc-review-compare__body--fitted) .doc-review-row__markdown :is(td, th) {
+    max-width: 30em;
+    min-width: 3em;
+}
+
+.doc-review-compare__body:not(.doc-review-compare__body--fitted) .doc-review-row__markdown .mermaid svg {
+    max-width: none !important;
+}
+
+.doc-review-compare__body:not(.doc-review-compare__body--fitted) .doc-review-row__markdown .mermaid {
+    overflow: visible;
+}
+
+/* Revert controls */
+.doc-review-row__tools {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    display: none;
+    gap: 2px;
+    z-index: 2;
+}
+
+.doc-review-row:hover .doc-review-row__tools {
+    display: flex;
+}
+
+.doc-review-row__tools button {
+    padding: 0 6px;
+    height: 22px;
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+.doc-review-row__pick {
+    position: absolute;
+    left: -1px;
+    top: 6px;
+    margin: 0;
+    z-index: 3;
+}
+
+/* Press feedback on the plugin's buttons */
+.doc-review-compare button {
+    transition:
+        transform 0.08s ease,
+        background-color 0.15s ease,
+        color 0.15s ease,
+        opacity 0.15s ease;
+}
+
+.doc-review-compare button:active:not(:disabled) {
+    transform: scale(0.94);
+    filter: brightness(0.9);
+}

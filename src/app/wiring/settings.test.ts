@@ -1,0 +1,19 @@
+import type { Plugin as ObsidianPlugin } from "obsidian";
+import { Plugin } from "../../../test/__mocks__/obsidian";
+import { describe, expect, it, vi } from "vitest";
+import { startSettings } from "./settings";
+
+describe("startSettings", () => {
+    it("loads the stored settings, registers the tab, saves changes and tells the listeners", async () => {
+        const plugin = new Plugin({});
+        plugin.data = { headerButton: false };
+        const settings = await startSettings(plugin as unknown as ObsidianPlugin);
+        expect(settings.current()).toEqual({ headerButton: false });
+        expect(plugin.settingTabs).toHaveLength(1);
+        const listener = vi.fn();
+        settings.onChange(listener);
+        await settings.save({ headerButton: true });
+        expect(plugin.data).toEqual({ headerButton: true });
+        expect(listener).toHaveBeenCalledTimes(1);
+    });
+});

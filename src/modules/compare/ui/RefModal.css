@@ -1,0 +1,11 @@
+/* Dialog asking for two versions */
+.doc-review-reference-form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.doc-review-reference-form button {
+    margin-top: 8px;
+    align-self: flex-end;
+}
