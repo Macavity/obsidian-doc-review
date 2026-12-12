@@ -5,6 +5,7 @@ description: How a note is compared with its counterpart (base branch, another w
 source:
   - src/modules/compare/services/VersionReader.ts
   - src/modules/compare/domain/versions.ts
+  - src/modules/compare/domain/lineEndings.ts
   - src/modules/compare/services/GitGateway.ts
   - src/modules/compare/services/NoteWriter.ts
   - src/modules/compare/ui/compareNotices.ts
@@ -37,6 +38,7 @@ The base branch is the setting `baseBranch` (default `main`). Column labels are 
 - `Counterpart`: a `branch` or `worktree` version with its menu label (`Base branch (<name>)`, `Worktree <folder> [<branch>]`). `counterparts(notePath)` lists the base branch (only when the vault is not on it) and every other worktree of the note's repository whose folder still exists (bare and prunable entries are skipped). Empty list: the vault is on the base branch and no other worktree exists. `null`: not in a git repository.
 - `EditTarget`: `vault` (a `TFile`) or `path` (absolute path of a file outside the vault). `target` is `null` when the proposal's file does not exist, so the comparison is read-only.
 - `Comparison`: title, `before`, `after`, `left`, `right`, `leftLabel`, `rightLabel`, `sourcePath` (for links and embeds), `target`, `history` (set in history mode only; it enables the version pickers), `cssClasses`.
+- Line endings: the left text is brought to the line endings of the right text (`src/modules/compare/domain/lineEndings.ts`), since git hands out LF while the file on disk may use CRLF. A difference in line endings alone is no change, and a revert writes the target's line endings.
 - A note missing on one side counts as empty text there. Missing on both sides is `not-in-version`; identical texts are `identical`.
 
 `src/modules/compare/services/NoteWriter.ts` writes a revert to the `EditTarget`. If the target no longer holds the text the comparison was built from, nothing is written and the result is `stale`.

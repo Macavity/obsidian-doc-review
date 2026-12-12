@@ -283,3 +283,36 @@ describe("changed notes in real repositories", () => {
         expect(await reader().changedNotes(worktree)).toEqual({ ok: true, notes: [{ path: "committed.md", status: "modified" }] });
     });
 });
+
+describe("line endings", () => {
+    let wt: string;
+    beforeEach(() => {
+        wt = `${repo.dir}-wt`;
+    });
+    afterEach(() => rmSync(wt, { recursive: true, force: true }));
+
+    it("compares a commit with a CRLF file in the file's line endings", async () => {
+        repo.write("committed.md", "# One\r\n");
+        expect(await reader().resolve(note("committed.md"), "HEAD")).toEqual({ ok: false, failure: { code: "identical" } });
+        repo.write("committed.md", "# One\r\n\r\nMore.\r\n");
+        const loaded = await reader().resolve(note("committed.md"), "HEAD");
+        expect(loaded.ok && loaded.comparison).toMatchObject({ before: "# One\r\n", after: "# One\r\n\r\nMore.\r\n" });
+    });
+
+    it("reviews against the base branch and a worktree in the line endings of the editable side", async () => {
+        repo.git("worktree", "add", "-b", "feat/x", wt);
+        writeFileSync(join(wt, "committed.md"), "# One\r\n\r\nMore.\r\n");
+        const [worktree] = reader().counterparts("committed.md") ?? [];
+        if (!worktree) throw new Error("no counterpart");
+        const there = await reader().review("committed.md", worktree);
+        expect(there.ok && there.comparison).toMatchObject({ before: "# One\r\n", after: "# One\r\n\r\nMore.\r\n" });
+        writeFileSync(join(wt, "committed.md"), "# One\r\n");
+        expect(await reader().review("committed.md", worktree)).toEqual({ ok: false, failure: { code: "identical" } });
+        expect(await reader().changedNotes(worktree)).toMatchObject({ ok: true, notes: [{ path: "new.md" }] });
+        repo.git("checkout", "-q", "-b", "feat/y");
+        repo.write("committed.md", "# One\r\n\r\nMore.\r\n");
+        const base: Counterpart = { version: { kind: "branch", name: "main" }, label: "Base branch (main)" };
+        const here = await reader().review("committed.md", base);
+        expect(here.ok && here.comparison).toMatchObject({ before: "# One\r\n", after: "# One\r\n\r\nMore.\r\n" });
+    });
+});

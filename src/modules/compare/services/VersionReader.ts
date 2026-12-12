@@ -2,6 +2,7 @@
 import { TFile, type MetadataCache, type Vault } from "obsidian";
 import { parseLog, type Commit } from "../domain/commits";
 import { cssClassesOf } from "../domain/cssClasses";
+import { withLineEndingsOf } from "../domain/lineEndings";
 import { commitLabel, isNote, parseNameStatus, parseWorktrees, worktreeLabel, type ChangedNote, type Version } from "../domain/versions";
 import { failureOf, type CompareFailure } from "./compareFailure";
 import type { GitGateway, RepoLocation } from "./GitGateway";
@@ -124,8 +125,8 @@ export class VersionReader implements VersionRead {
             if (!history) return fail({ code: "not-in-repository" });
             const show = (hash: string): string =>
                 this.git.show(history.repo, hash, history.commits.find((c) => c.hash === hash)?.path ?? history.rel);
-            const before = show(left);
             const after = right ? show(right) : await this.vault.read(file);
+            const before = withLineEndingsOf(show(left), after);
             if (before === after) return fail({ code: "identical" });
             return { ok: true, comparison: this.comparison(file, history.commits, before, after, [left, right], leftHint) };
         } catch (e) {
@@ -251,8 +252,9 @@ export class VersionReader implements VersionRead {
 
     private reviewed(notePath: string, left: Side, right: Side, target: EditTarget | null): Loaded {
         if (left.text === null && right.text === null) return fail({ code: "not-in-version" });
-        const before = left.text ?? "";
         const after = right.text ?? "";
+        // the right side is the one a revert writes: the left text is shown, and written back, in its line endings
+        const before = right.text === null ? (left.text ?? "") : withLineEndingsOf(left.text ?? "", after);
         if (before === after) return fail({ code: "identical" });
         return {
             ok: true,
@@ -294,7 +296,7 @@ export class VersionReader implements VersionRead {
             if (!isNote(path) || vaultPathOf(path.replace(/\\/g, "/"), rel) === null) continue;
             const mine = this.git.readFile(this.git.pathIn(repo, path));
             const theirs = this.git.readFile(this.git.pathIn(worktree, path));
-            if (mine === theirs) continue;
+            if (mine === theirs || (mine !== null && theirs !== null && withLineEndingsOf(mine, theirs) === theirs)) continue;
             changed.push({ path, status: mine === null ? "added" : theirs === null ? "deleted" : "modified" });
         }
         return changed;
