@@ -8,12 +8,12 @@ describe("startSettings", () => {
         const plugin = new Plugin({});
         plugin.data = { headerButton: false };
         const settings = await startSettings(plugin as unknown as ObsidianPlugin);
-        expect(settings.current()).toEqual({ headerButton: false });
+        expect(settings.current()).toEqual({ headerButton: false, baseBranch: "main" });
         expect(plugin.settingTabs).toHaveLength(1);
         const listener = vi.fn();
         settings.onChange(listener);
-        await settings.save({ headerButton: true });
-        expect(plugin.data).toEqual({ headerButton: true });
+        await settings.save({ headerButton: true, baseBranch: "develop" });
+        expect(plugin.data).toEqual({ headerButton: true, baseBranch: "develop" });
         expect(listener).toHaveBeenCalledTimes(1);
     });
 });

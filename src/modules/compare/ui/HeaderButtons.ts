@@ -11,7 +11,7 @@ export class HeaderButtons {
     ) {}
 
     /** Adds the button to every open note, or removes it when the setting is off. */
-    update(settings: Readonly<Settings>): void {
+    update(settings: Readonly<Pick<Settings, "headerButton">>): void {
         for (const view of this.views()) {
             if (!settings.headerButton) this.remove(view);
             else if (!this.buttons.has(view)) this.add(view);

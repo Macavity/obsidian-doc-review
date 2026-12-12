@@ -3,6 +3,11 @@ import { fieldOf } from "../../../shared/fields";
 import { DEFAULT_SETTINGS, type Settings } from "./settings";
 
 export function readSettings(data: unknown): Settings {
-    const stored = fieldOf(data, "headerButton");
-    return { headerButton: typeof stored === "boolean" ? stored : DEFAULT_SETTINGS.headerButton };
+    const headerButton = fieldOf(data, "headerButton");
+    const baseBranch = fieldOf(data, "baseBranch");
+    const branch = typeof baseBranch === "string" ? baseBranch.trim() : "";
+    return {
+        headerButton: typeof headerButton === "boolean" ? headerButton : DEFAULT_SETTINGS.headerButton,
+        baseBranch: branch === "" ? DEFAULT_SETTINGS.baseBranch : branch,
+    };
 }

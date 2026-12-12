@@ -29,7 +29,7 @@ afterEach(() => {
 });
 
 function wire() {
-    const wiring = wireCompare(plugin as unknown as ObsidianPlugin, { current: () => ({ headerButton }) });
+    const wiring = wireCompare(plugin as unknown as ObsidianPlugin, { current: () => ({ headerButton, baseBranch: "main" }) });
     app.workspace.viewFactory = plugin.views.get("doc-review") ?? null;
     return wiring;
 }
