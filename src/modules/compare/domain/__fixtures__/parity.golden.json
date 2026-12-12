@@ -1,0 +1,1718 @@
+{
+ "edge-crlf.md -> edge-empty.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 5,
+   "added": 0
+  },
+  "diff": "731b7fe40fa145ba05ad76aa7c4ef9b40b3d9e3740d2133117f34309de371207",
+  "reverts": "9f4f934dbef2d24f4fce626909ef5b0285278b4485416d559b1fc5f5bb572c47"
+ },
+ "edge-crlf.md -> edge-frontmatter-only.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 5,
+   "added": 0
+  },
+  "diff": "731b7fe40fa145ba05ad76aa7c4ef9b40b3d9e3740d2133117f34309de371207",
+  "reverts": "2f75ce17726ce83337c3cd2409b976c09d307f6634607780f1ae8f9c42cf888d"
+ },
+ "edge-crlf.md -> edge-mixed.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 2,
+   "deleted": 3,
+   "added": 14
+  },
+  "diff": "e52dd1f521c357448463a6296740691b894281ee8d16d335d41f06cb41237a9f",
+  "reverts": "e881c76a0bf6390635eb897722b5433c7b02e1fb2d41d9b92e1cf3253a97ea01"
+ },
+ "edge-crlf.md -> edge-unclosed-fence.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 5,
+   "added": 3
+  },
+  "diff": "c68580d3a4ab75e3412ae374032927cb94a42551fdb021caaf18549bd8988ad4",
+  "reverts": "a6960919ada6e777ec83392a9bfec64f46f26324e1e3401b635caa200c8c8d21"
+ },
+ "edge-crlf.md -> origin-after.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 5,
+   "added": 28
+  },
+  "diff": "b95dda13bc613263d7449c764ab1be04df5f223be1f21d56a2c35ff957d19619",
+  "reverts": "0ae0d9888cc0ccb4c6b5ee7c81b03db5795dae39f68b69f4665a8108ac013777"
+ },
+ "edge-crlf.md -> origin-before.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 5,
+   "added": 27
+  },
+  "diff": "20ce7cb355a7ffcf850a52744e16fb113514eb1d0f5af684dff845bd94483fbb",
+  "reverts": "6397304ff4dff3961850b725c8ad160b19bedfb2072d7bc0bffa9df524ceda3f"
+ },
+ "edge-crlf.md -> port-after.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 5,
+   "added": 25
+  },
+  "diff": "1e808b7ee5d57c51dcfb0482a27dfc222ef2ab2631bb27401a858ef151899b7f",
+  "reverts": "7272dd984bb2114b5c146cf093359343c98cf65538b9ee85b5e286fc02f8f407"
+ },
+ "edge-crlf.md -> port-before.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 5,
+   "added": 24
+  },
+  "diff": "46138a3250b6b9cf7a8f8a3b3081be153c27df52c0d84b912056e08dd204ed65",
+  "reverts": "7ba7097cd2e04b79f84b2f9c412f0f2272a2e571cc3d6ebf06bf1b4aff28ee65"
+ },
+ "edge-crlf.md -> readme.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 5,
+   "added": 38
+  },
+  "diff": "efca6aa03d2ccbdcc2c26824ff9db7332be90c0f282c91af6be3cf0c2b5647ed",
+  "reverts": "e2392e4609e6d544287307379d719d9917a1b7f32aea81e29f86537136f642aa"
+ },
+ "edge-crlf.md -> vault-prose.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 5,
+   "added": 6
+  },
+  "diff": "3210ddb198658ad8f84a78372f02776b11777dfc44199aa339879ed1c6b335e8",
+  "reverts": "6efc18afcd2fb47d93c02dd7eea0f1906d74ba1659e470c3fab4c553fcbd109a"
+ },
+ "edge-crlf.md -> vault-steps.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 5,
+   "added": 10
+  },
+  "diff": "8b379e954dccc5f63b04bf1ffb680b3868b042e51afcd8d30c42e8feb0195a31",
+  "reverts": "1a17c0fc84308e82022194bad9c20cdc2b850bb8a336ad212f6e023577f5a678"
+ },
+ "edge-crlf.md -> vault-tables.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 5,
+   "added": 6
+  },
+  "diff": "ea0122ed778ad9da4e7f0aab5c39f3cd98a2010d8be015f103bb890639c8e975",
+  "reverts": "8e20b6c5d79edf5f09a432eb926104673d3387ee04fefd409b9fc90315e24f41"
+ },
+ "edge-empty.md -> edge-crlf.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 0,
+   "added": 5
+  },
+  "diff": "dac868d772a637bc52b08e3f527641aa63f480e916fe18a15ae71890748cd42c",
+  "reverts": "0dfa44d84dcb02cd1a78027d7186608f36449fd888cc55ef6e6ac6b5d3885c69"
+ },
+ "edge-empty.md -> edge-frontmatter-only.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 0,
+   "added": 0
+  },
+  "diff": "563f8f7aec378a76241781d0ca45df79eacec8f2c8ba7aace3947b8e9ebcaedc",
+  "reverts": "aa78bdcf84416a7e625064f751d394b15c865e1060d29d29ad9bad79746a38d4"
+ },
+ "edge-empty.md -> edge-mixed.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 0,
+   "added": 16
+  },
+  "diff": "37e2e02b05cc5de03bb07f4a7b275af7e684ae156009b3cff495c50f7a353a64",
+  "reverts": "c0e7e1072e1aaf055d1cd5223ced87fd36aae99613950f9d3e7dd217d9b070ca"
+ },
+ "edge-empty.md -> edge-unclosed-fence.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 0,
+   "added": 3
+  },
+  "diff": "193a4b8585e68c01f823fd1843ab23afdb4e027e94b865a7d5f3b52839ee483e",
+  "reverts": "a52778b6964355eccb4416842d6a01c0a9f28b937af2213a76c1a8ae0dde50bb"
+ },
+ "edge-empty.md -> origin-after.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 0,
+   "added": 28
+  },
+  "diff": "a87c0cd3178d24f233ee54bd477a05db700755448146d1790efdb9f4550cf53d",
+  "reverts": "b9ddf78290719c9434e25724818264c948a3947a84c4360685c695b89f1f0a06"
+ },
+ "edge-empty.md -> origin-before.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 0,
+   "added": 27
+  },
+  "diff": "269412e48ae144b91746919a6d14e5b2aa53101a7fbda1ede5c0c86e22d32073",
+  "reverts": "c442e8e72d93e2962b1899549391179148e5680b59f527366ca639d2b990b83b"
+ },
+ "edge-empty.md -> port-after.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 0,
+   "added": 25
+  },
+  "diff": "342e4885c9f161383f6adcb0160da943ece4309da47a471d45f0e155ab75ea5d",
+  "reverts": "1aef26084a55ff34af718fded339b9f2158009066e96a690ce52f12a265163b6"
+ },
+ "edge-empty.md -> port-before.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 0,
+   "added": 24
+  },
+  "diff": "87ac7c493366f4f43801a7495008734bdb5a92852fb206bec152a46925d597df",
+  "reverts": "d2b853b66df6c205841fef942174757fadc23b3cfd65f8ae5707a8dd0e05cc41"
+ },
+ "edge-empty.md -> readme.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 0,
+   "added": 38
+  },
+  "diff": "4161ba7677220678cc28e64e5c7ab256e6ee559c1a25961268ce6d90707038f6",
+  "reverts": "19e7c7100441037049138951c366f3731aa4c1c42b49ceaccd20d62fb1d88d2b"
+ },
+ "edge-empty.md -> vault-prose.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 0,
+   "added": 6
+  },
+  "diff": "6c283f82747e2585ae09ac351bef1eb6a08dbb31e71107a119519c59081a1330",
+  "reverts": "899f1474046da383146a5f44f070a6d3d3a15c5c68579f58d9c73b883cb15515"
+ },
+ "edge-empty.md -> vault-steps.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 0,
+   "added": 10
+  },
+  "diff": "646b22d380811e81abed38dfc0da36b2ccd494070d52fdb6a75be23f7fa6b738",
+  "reverts": "123d25e81da705e32193df6b4256e67e769eb3f3b948551a436c838e3b3ea0e2"
+ },
+ "edge-empty.md -> vault-tables.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 0,
+   "added": 6
+  },
+  "diff": "e33e5c7d4d76fd7a5856c4642fd73287b7032f6697c229e85e0b064fe6cd432a",
+  "reverts": "146d56458d4c265977f9aa5846f969899577b4af0d03c250c515795dfbdca705"
+ },
+ "edge-frontmatter-only.md -> edge-crlf.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 0,
+   "added": 5
+  },
+  "diff": "dac868d772a637bc52b08e3f527641aa63f480e916fe18a15ae71890748cd42c",
+  "reverts": "0dfa44d84dcb02cd1a78027d7186608f36449fd888cc55ef6e6ac6b5d3885c69"
+ },
+ "edge-frontmatter-only.md -> edge-empty.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 0,
+   "added": 0
+  },
+  "diff": "563f8f7aec378a76241781d0ca45df79eacec8f2c8ba7aace3947b8e9ebcaedc",
+  "reverts": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6"
+ },
+ "edge-frontmatter-only.md -> edge-mixed.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 0,
+   "added": 16
+  },
+  "diff": "37e2e02b05cc5de03bb07f4a7b275af7e684ae156009b3cff495c50f7a353a64",
+  "reverts": "c0e7e1072e1aaf055d1cd5223ced87fd36aae99613950f9d3e7dd217d9b070ca"
+ },
+ "edge-frontmatter-only.md -> edge-unclosed-fence.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 0,
+   "added": 3
+  },
+  "diff": "193a4b8585e68c01f823fd1843ab23afdb4e027e94b865a7d5f3b52839ee483e",
+  "reverts": "a52778b6964355eccb4416842d6a01c0a9f28b937af2213a76c1a8ae0dde50bb"
+ },
+ "edge-frontmatter-only.md -> origin-after.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 0,
+   "added": 28
+  },
+  "diff": "a87c0cd3178d24f233ee54bd477a05db700755448146d1790efdb9f4550cf53d",
+  "reverts": "b9ddf78290719c9434e25724818264c948a3947a84c4360685c695b89f1f0a06"
+ },
+ "edge-frontmatter-only.md -> origin-before.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 0,
+   "added": 27
+  },
+  "diff": "269412e48ae144b91746919a6d14e5b2aa53101a7fbda1ede5c0c86e22d32073",
+  "reverts": "c442e8e72d93e2962b1899549391179148e5680b59f527366ca639d2b990b83b"
+ },
+ "edge-frontmatter-only.md -> port-after.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 0,
+   "added": 25
+  },
+  "diff": "342e4885c9f161383f6adcb0160da943ece4309da47a471d45f0e155ab75ea5d",
+  "reverts": "1aef26084a55ff34af718fded339b9f2158009066e96a690ce52f12a265163b6"
+ },
+ "edge-frontmatter-only.md -> port-before.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 0,
+   "added": 24
+  },
+  "diff": "87ac7c493366f4f43801a7495008734bdb5a92852fb206bec152a46925d597df",
+  "reverts": "d2b853b66df6c205841fef942174757fadc23b3cfd65f8ae5707a8dd0e05cc41"
+ },
+ "edge-frontmatter-only.md -> readme.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 0,
+   "added": 38
+  },
+  "diff": "4161ba7677220678cc28e64e5c7ab256e6ee559c1a25961268ce6d90707038f6",
+  "reverts": "19e7c7100441037049138951c366f3731aa4c1c42b49ceaccd20d62fb1d88d2b"
+ },
+ "edge-frontmatter-only.md -> vault-prose.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 0,
+   "added": 6
+  },
+  "diff": "6c283f82747e2585ae09ac351bef1eb6a08dbb31e71107a119519c59081a1330",
+  "reverts": "899f1474046da383146a5f44f070a6d3d3a15c5c68579f58d9c73b883cb15515"
+ },
+ "edge-frontmatter-only.md -> vault-steps.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 0,
+   "added": 10
+  },
+  "diff": "646b22d380811e81abed38dfc0da36b2ccd494070d52fdb6a75be23f7fa6b738",
+  "reverts": "123d25e81da705e32193df6b4256e67e769eb3f3b948551a436c838e3b3ea0e2"
+ },
+ "edge-frontmatter-only.md -> vault-tables.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 0,
+   "added": 6
+  },
+  "diff": "e33e5c7d4d76fd7a5856c4642fd73287b7032f6697c229e85e0b064fe6cd432a",
+  "reverts": "146d56458d4c265977f9aa5846f969899577b4af0d03c250c515795dfbdca705"
+ },
+ "edge-mixed.md -> edge-crlf.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 3,
+   "deleted": 13,
+   "added": 2
+  },
+  "diff": "e58f1b416fb81c7615dae1216dedd998451083a290c7e79ffc7521d33c5bf96a",
+  "reverts": "842fe16e566a12f90bdfc6115f3466a75dc381f08bff0545285f2af43611665e"
+ },
+ "edge-mixed.md -> edge-empty.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 16,
+   "added": 0
+  },
+  "diff": "cd03228f90ea00c11b681bf9d8c13b7981c3f5baf202cf026ac10e41551edf10",
+  "reverts": "21a3be2608f6e2cb6ead45d05e834885549aadc52faefa99665fdd0a5aaf09aa"
+ },
+ "edge-mixed.md -> edge-frontmatter-only.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 16,
+   "added": 0
+  },
+  "diff": "cd03228f90ea00c11b681bf9d8c13b7981c3f5baf202cf026ac10e41551edf10",
+  "reverts": "11a6928d64a6e092d4ac7a10e0ac25b71c98ee8df7011629f2fa5ee009191be7"
+ },
+ "edge-mixed.md -> edge-unclosed-fence.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 16,
+   "added": 3
+  },
+  "diff": "9024ab90471a51ed6e0ade90f88dc8368b42c844adf4a725eea93eb3f115a906",
+  "reverts": "871b6411e383fd4f5b809f933da638dc752459ff41abaca71ddd01b49ef57922"
+ },
+ "edge-mixed.md -> origin-after.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 1,
+   "deleted": 15,
+   "added": 27
+  },
+  "diff": "ebda6c1879c22b2ef90ced4005a2b98d5b12fe808350b8cfa1118eb5def1e418",
+  "reverts": "1a23a4bf67486a0d80f778466adc9aa85378c94d9b6a34e8fdf1500069f44ce6"
+ },
+ "edge-mixed.md -> origin-before.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 1,
+   "deleted": 15,
+   "added": 26
+  },
+  "diff": "97233696509caf8d0bf30bc7d77a879a3e5ec6d6d8a58b5c8e4bc96660264532",
+  "reverts": "82b2cd63c5361ff6e5abef025b8f872d2c9fa15f6f9c32d1172e2c614ba3b48d"
+ },
+ "edge-mixed.md -> port-after.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 1,
+   "deleted": 15,
+   "added": 24
+  },
+  "diff": "76d9e8a0be93662367ea101995ddba4ed39e3bdace3a892cfe9d9f6e43301754",
+  "reverts": "e1b570e2aeaa92b9659bbae61eb37b9ff55cf8d58a958671272d7dda8098ec76"
+ },
+ "edge-mixed.md -> port-before.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 1,
+   "deleted": 15,
+   "added": 23
+  },
+  "diff": "5e229aa1de6866fddc148926d3834462167d8a721c1f93e870ced2156a80d8e0",
+  "reverts": "fc2919f1217138330eea1c9d4f3cd894db14ca368592c410d903314479c2fc37"
+ },
+ "edge-mixed.md -> readme.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 16,
+   "added": 38
+  },
+  "diff": "6f0f2e46963e6dda269d139ea4cf7a53b4c47b6a5a0689f65c001ee9cc8b567d",
+  "reverts": "de01af798691264534846b407e74dcb810ada2c4f70513339a3d945d259a2133"
+ },
+ "edge-mixed.md -> vault-prose.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 16,
+   "added": 6
+  },
+  "diff": "72d8880fcabf4f9ad70fb769b6148126c9db81a6f7679af793414fd10fa89a40",
+  "reverts": "2352b5e592d79ec77db72c15de4eaa8e16fccb7edf1f5a7b1bdd72db624fdb6e"
+ },
+ "edge-mixed.md -> vault-steps.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 16,
+   "added": 10
+  },
+  "diff": "989b5668ea5398ad419b113cc96f050a76870761f5328be07cc41f89c63e28d4",
+  "reverts": "67ddc5411263583b5b81ed62b5ee7ac0269eeb992961597453c6655bb636c117"
+ },
+ "edge-mixed.md -> vault-tables.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 16,
+   "added": 6
+  },
+  "diff": "b52a9df2d6a09f517c9fede9e2a94a5336a64f7d84553c1f994f6a1336df5fc3",
+  "reverts": "f00ba64aeb8631bdebbafd95941fed2432bd3d8e8685e11b1616e75ff7392080"
+ },
+ "edge-unclosed-fence.md -> edge-crlf.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 3,
+   "added": 5
+  },
+  "diff": "1a3dfe97d3783a44d5d0fb3423b22b10df6c8c7dfeeb4b5de822c63ae0323222",
+  "reverts": "a131e5ed9e13f95bc0004ac2fcd2a71c7f94ced57fb312b11fc5cfcff7cf0d37"
+ },
+ "edge-unclosed-fence.md -> edge-empty.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 3,
+   "added": 0
+  },
+  "diff": "5afcf34fa95fe077887f9e716317d036534c9b8b2e3fcc1330c593d9067e6aed",
+  "reverts": "f11b2ea146eba8eab9613646aefba4893834ff4bb95883c0f495445c5210fe7e"
+ },
+ "edge-unclosed-fence.md -> edge-frontmatter-only.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 3,
+   "added": 0
+  },
+  "diff": "5afcf34fa95fe077887f9e716317d036534c9b8b2e3fcc1330c593d9067e6aed",
+  "reverts": "b8f8faa1785881648ebff86d0e836baf4da16a1a844d3c24842737cd9a6eff48"
+ },
+ "edge-unclosed-fence.md -> edge-mixed.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 3,
+   "added": 16
+  },
+  "diff": "b5bf5b8e1475db6487f46ecbaa087b67f5b1417ccb5f802a1374fb1e69c0389a",
+  "reverts": "ee8b02c6e3e9ff083bebc634ab5b8ab058cf6928adac157a55cdc172ad4a58f0"
+ },
+ "edge-unclosed-fence.md -> origin-after.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 3,
+   "added": 28
+  },
+  "diff": "78205017a95fc30f7e23c344b8404e495de90625c702fea69a6e1b5c22771876",
+  "reverts": "4ea443a7f0c9f3d7f385c76e962b8cd9f02d8d374c784f05926d14d8841fde33"
+ },
+ "edge-unclosed-fence.md -> origin-before.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 3,
+   "added": 27
+  },
+  "diff": "4ccf58a779a8f1b489e2269c118b3b99427538cb00765976df10c6a466a24f36",
+  "reverts": "c0616e612837c1274da2a3d3b681f682d3a4d58a35580bb340be33992958eed4"
+ },
+ "edge-unclosed-fence.md -> port-after.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 3,
+   "added": 25
+  },
+  "diff": "2b8968914a1b2d79610a71630edd8765d53bd825ad9b0904aed9dded43b2c89f",
+  "reverts": "34fae13108bdfe9c6369a5b604d27b8d728c9d9b4a20d7198a93719cb6acabbd"
+ },
+ "edge-unclosed-fence.md -> port-before.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 3,
+   "added": 24
+  },
+  "diff": "0798779877e48777c0b5ded8511bc9332e4876c403774fec1605549dd0d3e58a",
+  "reverts": "8dbf5fc42b295858d76be72ccc37c587eb3b64f2d3c55fba963cc3c6ef72ece0"
+ },
+ "edge-unclosed-fence.md -> readme.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 3,
+   "added": 38
+  },
+  "diff": "9e2fabc213f179824ad8a3093164e62874f6f6cec4cea43918db2899d911e5c1",
+  "reverts": "d92ef1e6258cf24633f18b68546528a9043b9ee77326ac783c07559959989df3"
+ },
+ "edge-unclosed-fence.md -> vault-prose.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 3,
+   "added": 6
+  },
+  "diff": "75bdebc775d48e4f556b7a2c76bb1d3e786b51f01f2330336d3dcc5fcb344274",
+  "reverts": "a21da9ca82b0878a144f7a931c46d396567ab405cfa0db731797725c9870dde6"
+ },
+ "edge-unclosed-fence.md -> vault-steps.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 3,
+   "added": 10
+  },
+  "diff": "59d0935fcb8eaf5305d4465a4eba254ce6c4b6e113fab273c75c85acd0b100ff",
+  "reverts": "fd8e051ceb4f8c1e922fe515a94966b9b21f1fe0f49ea267ea3ac2df545aec41"
+ },
+ "edge-unclosed-fence.md -> vault-tables.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 3,
+   "added": 6
+  },
+  "diff": "e8155e8563214af136a179b2d78b12ff5e5530525b0bccf427f7886b61337c2c",
+  "reverts": "fb8cbb767bfc2d8b9a46fdff527ac5934d9f78af713d02c2f629ac624d6e681b"
+ },
+ "origin-after.md -> edge-crlf.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 28,
+   "added": 5
+  },
+  "diff": "dd180ee1103018f683c5cfce13685adbe8dbf5de9c63cdddf8bbe24334a143e2",
+  "reverts": "a37d9f724318088c0be4d0aa2ca87dbb503b658ae4fe0969cf2d82ff2e67a80f"
+ },
+ "origin-after.md -> edge-empty.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 28,
+   "added": 0
+  },
+  "diff": "6b45dbe71b7d2187925cb79e7e89e142f0aa08211d3f4fab562cef0b0248a9bc",
+  "reverts": "8a8205720e7499617432e60d185ebcf0a381ea3790e1f7ad54c7b7cf2124f6df"
+ },
+ "origin-after.md -> edge-frontmatter-only.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 28,
+   "added": 0
+  },
+  "diff": "6b45dbe71b7d2187925cb79e7e89e142f0aa08211d3f4fab562cef0b0248a9bc",
+  "reverts": "7030d8132941288a94c924c615e2f873d40f72d70f6eab4db81c334d53ef628c"
+ },
+ "origin-after.md -> edge-mixed.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 1,
+   "deleted": 27,
+   "added": 15
+  },
+  "diff": "b8e0165e494fb567456b5a3b90aeeb9097c850032edafca9f5968536a7c37a2d",
+  "reverts": "6b3cd0c7cb08a407aaf9c318eb66a0fd6fc65aea279914870851f41802f9682c"
+ },
+ "origin-after.md -> edge-unclosed-fence.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 28,
+   "added": 3
+  },
+  "diff": "e33f6deeb0877c489f8b09f554184b99f7ad8593576f77bcc1ab8b3de2d99d81",
+  "reverts": "0f7b13c2f2ea47ad7c42519ef52d0d279ec1fc76757faf5a652b842e0b2b33a2"
+ },
+ "origin-after.md -> origin-before.md": {
+  "stats": {
+   "equal": 15,
+   "format": 2,
+   "changed": 9,
+   "deleted": 2,
+   "added": 1
+  },
+  "diff": "1f2521614a1d1f81aa8431fa2ac83646f46d91235bca984526889b83d2039573",
+  "reverts": "adaaabbdb3400f894c33dcae863084dbd118eb2b0d85c261eb73a598069aa161"
+ },
+ "origin-after.md -> port-after.md": {
+  "stats": {
+   "equal": 2,
+   "format": 0,
+   "changed": 11,
+   "deleted": 15,
+   "added": 12
+  },
+  "diff": "bb4e8bc35ed2046d98b30e8cf375d06b220e72d4248149d5cf7af9c3e872716f",
+  "reverts": "891f0989958966f4562dee00acdc13ebd6a4eb00b5aacb64b2718f037fa6a53c"
+ },
+ "origin-after.md -> port-before.md": {
+  "stats": {
+   "equal": 2,
+   "format": 0,
+   "changed": 11,
+   "deleted": 15,
+   "added": 11
+  },
+  "diff": "4116cf8f9fce0fd29c242da0e91c2486ea81def16db9312771284faa74f98b30",
+  "reverts": "69469e4aef70e2820f2750fc5d5cd377acd4cf9a0386bfb10e6fc5aa5e49abc5"
+ },
+ "origin-after.md -> readme.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 1,
+   "deleted": 27,
+   "added": 37
+  },
+  "diff": "d6dc3ee6613cd971c3103872e16792530b20ba9938886fadd16047c87213739e",
+  "reverts": "55f6391fa53c202b1bac1e8d129787515f3ea1ca9fcf13314194d4cb0bc586e7"
+ },
+ "origin-after.md -> vault-prose.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 2,
+   "deleted": 26,
+   "added": 4
+  },
+  "diff": "e416b41dbcd58ec3abfa4340f9d82a973e22ae0c7f30d149a2b302d85db33ebd",
+  "reverts": "c21f07c0e853007cc0c140b945cad3f7b4ad423b622f227e923865138ef1d002"
+ },
+ "origin-after.md -> vault-steps.md": {
+  "stats": {
+   "equal": 1,
+   "format": 0,
+   "changed": 1,
+   "deleted": 26,
+   "added": 8
+  },
+  "diff": "2745cf211ec001d0cecbb3544014cb8a6a2fff1f58919c140e96971d48a3ffd1",
+  "reverts": "708dbf0722566a408525e65806a05890da76b4b5c2340ed973e3eae3e6b9d831"
+ },
+ "origin-after.md -> vault-tables.md": {
+  "stats": {
+   "equal": 1,
+   "format": 0,
+   "changed": 4,
+   "deleted": 23,
+   "added": 1
+  },
+  "diff": "71fcb1da9878c67eb14885d72bafdb5ac9f5748a0f1fffd6a87c145162936bfa",
+  "reverts": "6ca65f94af9792eb338e7868747358aff050f11758c7771c4a4e68f456970d1d"
+ },
+ "origin-before.md -> edge-crlf.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 27,
+   "added": 5
+  },
+  "diff": "3e70550aba3e2c0e8ea7ad0a17029f8d66650646349ad64166fed7cf2ccec1dc",
+  "reverts": "b20578c5246f46cddf4d495debc98473716c1b93e8a729159a688bb1602078e3"
+ },
+ "origin-before.md -> edge-empty.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 27,
+   "added": 0
+  },
+  "diff": "5e4d02b2c1b5db6b9f508cc1cbeff8f5b5ee536dfb5f4db806362cea54fa11fe",
+  "reverts": "c172b33d0edf5e538b1b08654548349161bd2bc9ed375be8e1bf04d598e1c4a2"
+ },
+ "origin-before.md -> edge-frontmatter-only.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 27,
+   "added": 0
+  },
+  "diff": "5e4d02b2c1b5db6b9f508cc1cbeff8f5b5ee536dfb5f4db806362cea54fa11fe",
+  "reverts": "e9ad80ac4203741483a41ed3af407d86c028fdcba6104204e466ab2c1f5a450b"
+ },
+ "origin-before.md -> edge-mixed.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 1,
+   "deleted": 26,
+   "added": 15
+  },
+  "diff": "d9b0dd43aa2d07e43f57a6289a972ea74ec9faa9ea9fde890bbfdfef8488e79f",
+  "reverts": "d1498d22ac872e3ee826a9fd68c1abe7b1bf98243e3e32315aa34a4e08e218a3"
+ },
+ "origin-before.md -> edge-unclosed-fence.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 27,
+   "added": 3
+  },
+  "diff": "ca0b73391af178410f45f6b356674faf5d8c931225f33e8f73f3d909a8b14af4",
+  "reverts": "4f3cc9d81afebf31c1914a41da3a9f03cd7d94d53c4d97cdd20e98fb3ed02425"
+ },
+ "origin-before.md -> origin-after.md": {
+  "stats": {
+   "equal": 15,
+   "format": 2,
+   "changed": 9,
+   "deleted": 1,
+   "added": 2
+  },
+  "diff": "9ecd06b11857637fe8f75b38b3f39b333e0521ab0134a69ce7357f61d0b5449f",
+  "reverts": "855994ecbcec1b37360dc76cd15955bfcf4bac4c1760129f0b4f0dc80878fde6"
+ },
+ "origin-before.md -> port-after.md": {
+  "stats": {
+   "equal": 2,
+   "format": 0,
+   "changed": 11,
+   "deleted": 14,
+   "added": 12
+  },
+  "diff": "a9200b739fde1471fb8fd89fc2b7c24373ba9baa4d694c7f879ec15572f7bacd",
+  "reverts": "ee2a807c6504c3590d4c152b7484f1ca1dd9f5b04ef3ae53ae8270b2474b3588"
+ },
+ "origin-before.md -> port-before.md": {
+  "stats": {
+   "equal": 2,
+   "format": 0,
+   "changed": 12,
+   "deleted": 13,
+   "added": 10
+  },
+  "diff": "03589b366ef3f3a33ec2979c8c48a8a86aaf6aaa0a314c34e60a94dab3e6a763",
+  "reverts": "09427df9f957446e7e85fbe5b68b51c9a72ef6e8bcadb2878201b9be3c8901d9"
+ },
+ "origin-before.md -> readme.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 1,
+   "deleted": 26,
+   "added": 37
+  },
+  "diff": "6056d427ae769617d2c746acf87f013cc8ed4dffbf0792b72305087052922285",
+  "reverts": "7d9f61762c71702fd811d6e1e2feff42d0e293df0318747b4339ed8847f87fa9"
+ },
+ "origin-before.md -> vault-prose.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 2,
+   "deleted": 25,
+   "added": 4
+  },
+  "diff": "2b1823cc6463a28e51f38037ab094d19cf306fb3692419d02a5d5faf00e8c8c6",
+  "reverts": "39d9514365f0341d53d9bff7308a789d42e382d046da1cace9d16e658591d705"
+ },
+ "origin-before.md -> vault-steps.md": {
+  "stats": {
+   "equal": 1,
+   "format": 0,
+   "changed": 1,
+   "deleted": 25,
+   "added": 8
+  },
+  "diff": "429668d68c84bf03ea7b72de76e1dffeced14bfaa92a6a134d9f1ed2f6aa3786",
+  "reverts": "c68350b169da8cfdec2d863a1911e8b92ef9e83510f20e837f6cf7f1aa1908a4"
+ },
+ "origin-before.md -> vault-tables.md": {
+  "stats": {
+   "equal": 1,
+   "format": 0,
+   "changed": 4,
+   "deleted": 22,
+   "added": 1
+  },
+  "diff": "4a538fe358e597aca4e37c66af45c7deaf12f42356c3b46701bf9524243cf5ee",
+  "reverts": "1a7c34a0c64f32a7d30760c551fd08d50ddcfb9637cdbef0d32fb3edece26aa8"
+ },
+ "port-after.md -> edge-crlf.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 25,
+   "added": 5
+  },
+  "diff": "86acd82eadb4fcb6bcd4db515ca1163df5d9ed6803b3c66340053c9654d013a9",
+  "reverts": "865e4dae1c4d01773ac630ddcfb5bd22df19a0a685d837583b6f3d51f0ea63cb"
+ },
+ "port-after.md -> edge-empty.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 25,
+   "added": 0
+  },
+  "diff": "ebffab88b319dfe0124aa9e40c1e1cd979f27f1c7f97791731960a7f2745ddcc",
+  "reverts": "7c8c917d953aadfac1f457f082e7221da260880fb34cde255a82f5aa8fbd10a2"
+ },
+ "port-after.md -> edge-frontmatter-only.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 25,
+   "added": 0
+  },
+  "diff": "ebffab88b319dfe0124aa9e40c1e1cd979f27f1c7f97791731960a7f2745ddcc",
+  "reverts": "c84dc447f627677869170c61737c193f42ec42dd6381f9ec29c9ab48b10dcc12"
+ },
+ "port-after.md -> edge-mixed.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 1,
+   "deleted": 24,
+   "added": 15
+  },
+  "diff": "de202e9b3e6369a7bdb469822c1383048a48984e07328af0edd1b28009b3d710",
+  "reverts": "46fd658fc0844dfd6d1ff7ef3e8de3cce3525288b376cf4e52271b1749408431"
+ },
+ "port-after.md -> edge-unclosed-fence.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 25,
+   "added": 3
+  },
+  "diff": "65335168f24ecbc6ed08d35bf0852c2debc9c0be4e94a472ee1088587aff5c4e",
+  "reverts": "99ac31175978b666dd8af4153536e4001a0084b6432241c42bf92d913c4cf744"
+ },
+ "port-after.md -> origin-after.md": {
+  "stats": {
+   "equal": 2,
+   "format": 0,
+   "changed": 4,
+   "deleted": 19,
+   "added": 22
+  },
+  "diff": "8210b2969ce4ff0f9768d35d4d5be0e3b28a0e8bb62baa6c447c4b1ddbd54613",
+  "reverts": "6bfa5109591e377466df452ac281ff32f6f18fba5209fce47121b6a5305ab0c3"
+ },
+ "port-after.md -> origin-before.md": {
+  "stats": {
+   "equal": 2,
+   "format": 0,
+   "changed": 11,
+   "deleted": 12,
+   "added": 14
+  },
+  "diff": "a490270fa51b219c732441b68e80d63784d6f6e28f28a56a3c2002660bf83a9b",
+  "reverts": "d6c3611bc53a257d9363c15ecdaafcf259e37ec4fc22a264ab614123508ea09e"
+ },
+ "port-after.md -> port-before.md": {
+  "stats": {
+   "equal": 12,
+   "format": 2,
+   "changed": 9,
+   "deleted": 2,
+   "added": 1
+  },
+  "diff": "3b52fb6db4cb547d1a8be8b17a841e99fc95b459731ae4b0cf53183719fa9004",
+  "reverts": "7bf563e23de02be55d583f541827abdfc0ba7d8651c8d732c679f96c6602e29f"
+ },
+ "port-after.md -> readme.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 3,
+   "deleted": 22,
+   "added": 35
+  },
+  "diff": "b304c6d9f3e693b16fa85de259000f911296068e531cb445a64e097d13999894",
+  "reverts": "cc7fee62a6293b9cacf2759793b3355a22439141734abcaf6f9cd187c8343f1d"
+ },
+ "port-after.md -> vault-prose.md": {
+  "stats": {
+   "equal": 1,
+   "format": 0,
+   "changed": 3,
+   "deleted": 21,
+   "added": 2
+  },
+  "diff": "3e777568b533f02b9a92c2c216ceaa4feb4e1a326875eb3a4753805c9866e037",
+  "reverts": "bd38f6fc113e9da3dfcb333d714b9c55e79d93c983c8235e75e3dbd820780adf"
+ },
+ "port-after.md -> vault-steps.md": {
+  "stats": {
+   "equal": 1,
+   "format": 0,
+   "changed": 1,
+   "deleted": 23,
+   "added": 8
+  },
+  "diff": "a2d372d7a472a39985422dd71c70fbea6bba29596edcd39587369c92bfed359d",
+  "reverts": "1b68a5a70229e6316291108d2d2044acebc013b561839ca1b00893683d2f4af4"
+ },
+ "port-after.md -> vault-tables.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 4,
+   "deleted": 21,
+   "added": 2
+  },
+  "diff": "1270fd124b2042bb91b465e66094d2e1f23397066bfb8dd6a39177b17b4d5202",
+  "reverts": "9201db54dcbb807aa80d3079ebfb1fb39984cb22c12bd5de32531085ec20e1ff"
+ },
+ "port-before.md -> edge-crlf.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 24,
+   "added": 5
+  },
+  "diff": "807b2a4593b037b152bfcf817e5705683871cb796ec5e5400f756cdc0f9ce736",
+  "reverts": "61800e656dc50b01b7419e5d9fe0ce21725226a57370e5bf0c1a1d015b5ca7b2"
+ },
+ "port-before.md -> edge-empty.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 24,
+   "added": 0
+  },
+  "diff": "a5f4def187ed0f9e56989796d25ff001d90e6a39ab3ebd627d5574f81b6b15b2",
+  "reverts": "eac258efd903bb34bf284f00201b36a9d4ceb6c6737c6e10a6c952f11324991b"
+ },
+ "port-before.md -> edge-frontmatter-only.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 24,
+   "added": 0
+  },
+  "diff": "a5f4def187ed0f9e56989796d25ff001d90e6a39ab3ebd627d5574f81b6b15b2",
+  "reverts": "d0ae417f910e6a87f5d0e15c8dc2b56f3d01e5ee58c8786acbb0cfdfe486d232"
+ },
+ "port-before.md -> edge-mixed.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 1,
+   "deleted": 23,
+   "added": 15
+  },
+  "diff": "8a8e27a5560942ffe1debcdd53cf259170e0ab503d8d753f6433fe5fd834a122",
+  "reverts": "ff7e97338b5ce1e3ce743de0bceffaa997b8de357ef0019ff1790ca6d57d3f77"
+ },
+ "port-before.md -> edge-unclosed-fence.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 24,
+   "added": 3
+  },
+  "diff": "599214dfac3c7415fb2c70b9fe37ffe5b98c25f1c28c5182cd93804061d7436d",
+  "reverts": "c10cef8cc1e9fad6ad412aed380594bcc3882128e2f0bad1c0362891f7c84b77"
+ },
+ "port-before.md -> origin-after.md": {
+  "stats": {
+   "equal": 2,
+   "format": 0,
+   "changed": 11,
+   "deleted": 11,
+   "added": 15
+  },
+  "diff": "a5e0cb165f8591e1c66ebe4aa02a159d80898c8c0653edf9ef9cbbe6a5c63481",
+  "reverts": "ef2de02f5e6a2e149bcd39b48b693ed040dccada2807315b5b48556c3ee99bc3"
+ },
+ "port-before.md -> origin-before.md": {
+  "stats": {
+   "equal": 2,
+   "format": 0,
+   "changed": 12,
+   "deleted": 10,
+   "added": 13
+  },
+  "diff": "8b9900d355fe865a8502e1660d2a3085faa26bed350859823b28fba147a3ff7b",
+  "reverts": "ae97f32883d2c8a124e412f68b2de4c6df1160634adc7759cca0635a2fe5c241"
+ },
+ "port-before.md -> port-after.md": {
+  "stats": {
+   "equal": 12,
+   "format": 2,
+   "changed": 9,
+   "deleted": 1,
+   "added": 2
+  },
+  "diff": "b1d5f5f5c839c27a51aaf926650e6ec8611fa80f9d50f8c3d8f91101d88ac297",
+  "reverts": "0727563e71c7af788d138132d1615a5bba699b9990552837dda9635eea8ebda7"
+ },
+ "port-before.md -> readme.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 3,
+   "deleted": 21,
+   "added": 35
+  },
+  "diff": "e814e62a38820eca124a7cb56f19ad52c7f2ab6b7dfaaeafed41a55889f9e130",
+  "reverts": "b075fb86b1d3f35cf10fd8f73074265cd6d271e37adb44a9d66f34c80e8937cb"
+ },
+ "port-before.md -> vault-prose.md": {
+  "stats": {
+   "equal": 1,
+   "format": 0,
+   "changed": 3,
+   "deleted": 20,
+   "added": 2
+  },
+  "diff": "72808ff3a3621abab82abd88fa5a80f9ea5e92d7986013772ca482b2fc45386b",
+  "reverts": "468903b7ad987fdfa999a6706c19074881d27c05ee62112d9dbf978bfbe250f3"
+ },
+ "port-before.md -> vault-steps.md": {
+  "stats": {
+   "equal": 1,
+   "format": 0,
+   "changed": 2,
+   "deleted": 21,
+   "added": 7
+  },
+  "diff": "d8260a8622384c791d925946fc803686ffe2bf011cccf182c47eacda93d0ef7a",
+  "reverts": "e78c990daf1a2ed0f4ca98a06014f7b997243bd59a1655f4b2c99ced7a4574c7"
+ },
+ "port-before.md -> vault-tables.md": {
+  "stats": {
+   "equal": 0,
+   "format": 1,
+   "changed": 3,
+   "deleted": 20,
+   "added": 2
+  },
+  "diff": "0b3bcdfe389c7cc601d94f054a57e587cf2d596d042b0e3f6cdc29e3a9c4baa8",
+  "reverts": "510b721df7db556e8316a31ef3dc622b825283dcbaa97e04c36e72e4b39e68a3"
+ },
+ "readme.md -> edge-crlf.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 38,
+   "added": 5
+  },
+  "diff": "70cbbf4c2c731a7ae9192ad6a552ef7c28c5f6842adb889e0b3161cdd321d697",
+  "reverts": "f8546bcefc546ff8e447f7a14874533c289544c30c7578c896711269cc7578b4"
+ },
+ "readme.md -> edge-empty.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 38,
+   "added": 0
+  },
+  "diff": "f83cd4c4260020793b6a3e04db27a0b90561ca0ec597d5ce9ca4085fb637ad05",
+  "reverts": "0ab45987207a1136f8b48e56987b6fd739ae6821f5f125a80adf2e6cb78552a8"
+ },
+ "readme.md -> edge-frontmatter-only.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 38,
+   "added": 0
+  },
+  "diff": "f83cd4c4260020793b6a3e04db27a0b90561ca0ec597d5ce9ca4085fb637ad05",
+  "reverts": "88fb3245c63c0114b3f0dec947aa80aa0937f88a0e0eeb02f91371bcc1f271dd"
+ },
+ "readme.md -> edge-mixed.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 38,
+   "added": 16
+  },
+  "diff": "03cdc466b96beea2ca36a6ec1f61a68d2b658d3253a4fffb5818d5bdb3543c5c",
+  "reverts": "e589714c654da8a32427410d346d17cdf48c65c83be8f885c5ff70f85a3aa972"
+ },
+ "readme.md -> edge-unclosed-fence.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 38,
+   "added": 3
+  },
+  "diff": "6317d2f13505270e76c033d5bc83088e36d4b753216c61d72b81b051eae734fb",
+  "reverts": "6599b283e39852258ad9bec44a5c9350df95e5f2ed945cec236b93680b52f3ca"
+ },
+ "readme.md -> origin-after.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 3,
+   "deleted": 35,
+   "added": 25
+  },
+  "diff": "1a0b83f2cfd932f85a925a7b9ebcd886d67653bfbb59b0501c4b495af6c46937",
+  "reverts": "de2ceaeec005e27f9b9b4da76626fc59ed9f0145c5fd3e7e3cd6a121fde9837a"
+ },
+ "readme.md -> origin-before.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 3,
+   "deleted": 35,
+   "added": 24
+  },
+  "diff": "f13e84677eb88e3fd4a9c8d704e54da14e8c53174108ecc18d55831eae436ba4",
+  "reverts": "4d0d028d4f3f6f0f9c9fffc68cc5204efdc40e15bdcd9dc5ffbfbacfa0a3bc85"
+ },
+ "readme.md -> port-after.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 4,
+   "deleted": 34,
+   "added": 21
+  },
+  "diff": "5b1cdfef278f2bb9682f99188346820f85c80f0d3a4f65144e9aeac14d561077",
+  "reverts": "85d5ed56ec1303c38f63a61043c8216f2d9683299ceffadac325f0bde02e6adc"
+ },
+ "readme.md -> port-before.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 4,
+   "deleted": 34,
+   "added": 20
+  },
+  "diff": "37d2b24c60112f64aa7d23d10fd9c2f367563d7d89d43d2b1f4dc72b4be74bb0",
+  "reverts": "3108955656181166fc5f1381b8193df522304f3273f87c22a0488e5179b3ecfe"
+ },
+ "readme.md -> vault-prose.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 2,
+   "deleted": 36,
+   "added": 4
+  },
+  "diff": "13d32a5411e9f7a4cb97b2228cb86ddde3b91b459bf008dbf5f6da0f563b0346",
+  "reverts": "3bbe571ad9f97e7e4217663c4a0f5942e4f0a312556822f064939c6b53fbfe73"
+ },
+ "readme.md -> vault-steps.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 38,
+   "added": 10
+  },
+  "diff": "0da10df9c98639ef05a179a2a2da1f903c6a1918dd0eba0d153524bc2af5b306",
+  "reverts": "2471c6afda1395a081f9b613e036c15cf21dcadea0b735090a1a1994b8b92003"
+ },
+ "readme.md -> vault-tables.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 38,
+   "added": 6
+  },
+  "diff": "1ca3dc810b073c7a8fc15c367bb49b735556bf3e5de80e6fc812e3f5bc2a1c13",
+  "reverts": "97420951d0c8f2693ff7625d169077a41e1f2b0decb1605a8859a4a9506744fc"
+ },
+ "vault-prose.md -> edge-crlf.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 6,
+   "added": 5
+  },
+  "diff": "fbb588058a1e86ef347fb64da7d640acbcae5436147cd9f54349ee117fc77b4f",
+  "reverts": "82c072d022ac0009c1989426c941920da6b85cf5e4e0a5d69819cdaec3166443"
+ },
+ "vault-prose.md -> edge-empty.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 6,
+   "added": 0
+  },
+  "diff": "c27b525d4fb7753ec27612844b2660ea37e6da23254cb994924079d99a9b4205",
+  "reverts": "665766284759781f0b199974301e1369517c0c3732967b21e1e5a5f224d00ef1"
+ },
+ "vault-prose.md -> edge-frontmatter-only.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 6,
+   "added": 0
+  },
+  "diff": "c27b525d4fb7753ec27612844b2660ea37e6da23254cb994924079d99a9b4205",
+  "reverts": "0bd2a9ab8e8e8fad42ed097aeddcd279c6ddbde8468e758fe3b3d6ec3890384b"
+ },
+ "vault-prose.md -> edge-mixed.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 6,
+   "added": 16
+  },
+  "diff": "efc9755cd3d6aebaf703120b4a4b78e53eec1ead74d7a1d8a7a46fff264dc2f2",
+  "reverts": "46cdbd1a7ed19c9d155fd23f1eaa665835bdc4e60b1328c73d15d4aaa1b27322"
+ },
+ "vault-prose.md -> edge-unclosed-fence.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 6,
+   "added": 3
+  },
+  "diff": "f455c811dbd9dcd00f985e84513e918c201fedc1385f6b6f7c6f1424b35d834c",
+  "reverts": "d04c2707cdaa71e566415375b8f0a2fae9b32ebfd93080532948a64e1c7651c9"
+ },
+ "vault-prose.md -> origin-after.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 2,
+   "deleted": 4,
+   "added": 26
+  },
+  "diff": "34f7030ff7346e1061d822e59812e8804730ae3e2b668dd6f7aa4323a7766f15",
+  "reverts": "b314dbad61a77010e3fcbdc7189b5b683b3603f40fd76b98d64a6b0d15cf5a7d"
+ },
+ "vault-prose.md -> origin-before.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 2,
+   "deleted": 4,
+   "added": 25
+  },
+  "diff": "225839aeaba162a8fff29b3347d6f16fb68cecc29bd3cc77fdb9f8fc3ccf8417",
+  "reverts": "80c1a88daaf59f0624b84c793865d6f51a35639a7536e841fcb52916f3667c04"
+ },
+ "vault-prose.md -> port-after.md": {
+  "stats": {
+   "equal": 1,
+   "format": 0,
+   "changed": 2,
+   "deleted": 3,
+   "added": 22
+  },
+  "diff": "a8a0404c43b9e5627ec837e460e0cd207c75a5aa622de253c1ca5be123656afd",
+  "reverts": "6cd4d1a390f6441711c4421e86457c200fe3bdbe5e29a00df13215af4ca3eed7"
+ },
+ "vault-prose.md -> port-before.md": {
+  "stats": {
+   "equal": 1,
+   "format": 0,
+   "changed": 2,
+   "deleted": 3,
+   "added": 21
+  },
+  "diff": "dcbde34b0585767e24af58e60db373d1118b98f6246909316c345bcb9b414dad",
+  "reverts": "84373cf4ef1f8b661b9f5274bfd5af9a66deb72baaf9b5b4a78fbe2d6f8344a0"
+ },
+ "vault-prose.md -> readme.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 2,
+   "deleted": 4,
+   "added": 36
+  },
+  "diff": "3d0af85e92c90bb5ca37060a0ad1f8a12359ab82001a9fd7d516c9d6289b4012",
+  "reverts": "ba6ce9b35795b2204f04fdae8c219ee393c8e71b7e1444bf6bb54f21d3b4178a"
+ },
+ "vault-prose.md -> vault-steps.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 6,
+   "added": 10
+  },
+  "diff": "de8ac47aa1d96a37b05c21c063ec46a6dd34c68235e2587a835ac6ab4491f7f6",
+  "reverts": "968d216eafc8c956a8371c10c01f384acf730f5df3279d8c70306da2b8e7ce4c"
+ },
+ "vault-prose.md -> vault-tables.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 6,
+   "added": 6
+  },
+  "diff": "56f42053ea181ac54c99fc83f48c5dc201c518668bcbcd8d76540c87f2061e6c",
+  "reverts": "6ab2a46323270624ee530332a37435b0ae88cd3de94fac7baa2cf6fa666a50b9"
+ },
+ "vault-steps.md -> edge-crlf.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 10,
+   "added": 5
+  },
+  "diff": "7bcd6bde81cd76e080df62f862ff195be520fecb90d268fd304fdf33c9bc0674",
+  "reverts": "4539579cb24378925777746f60fe7b0aece6a7efdb40c942d6b0789f5323a2aa"
+ },
+ "vault-steps.md -> edge-empty.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 10,
+   "added": 0
+  },
+  "diff": "07743e707cf8f39cbe27bd7e21f2f64a3a2834ba7ba7dedc5a19913d99734a2f",
+  "reverts": "40dce8cf0ee91f28bb6abb5523bc6ed136cb2d7565810f525b91c098977e51b2"
+ },
+ "vault-steps.md -> edge-frontmatter-only.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 10,
+   "added": 0
+  },
+  "diff": "07743e707cf8f39cbe27bd7e21f2f64a3a2834ba7ba7dedc5a19913d99734a2f",
+  "reverts": "97db29e43af0e65c7a7c6cc3cf31e3b1182bea91e1bf1a2ef429b4228e7662f1"
+ },
+ "vault-steps.md -> edge-mixed.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 10,
+   "added": 16
+  },
+  "diff": "6e1cf5bbc4e01ee3459b1959982d8d72134dd27584b6c823438f9740e0a83caf",
+  "reverts": "1e1f39b07086c48a5274feb41f9347e596c106ed65b0dbf38aa94ff6b9b525b2"
+ },
+ "vault-steps.md -> edge-unclosed-fence.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 10,
+   "added": 3
+  },
+  "diff": "bf6622f7218eac508fc217bed4cb1d0a91de8862c8b4d14100160526aad61c77",
+  "reverts": "e29b6099b2fd0755505a24cd79bf5d6e074f766c0e819cdcadc5bba5c81ada67"
+ },
+ "vault-steps.md -> origin-after.md": {
+  "stats": {
+   "equal": 1,
+   "format": 0,
+   "changed": 1,
+   "deleted": 8,
+   "added": 26
+  },
+  "diff": "6d2379c96869e266b90238ca733abb2487ccebd7df9e3e74d0475aecbc1f22af",
+  "reverts": "184aaab9e29862ede531c22eb7cebda11434b73068f7b71dfecd623e96fad99d"
+ },
+ "vault-steps.md -> origin-before.md": {
+  "stats": {
+   "equal": 1,
+   "format": 0,
+   "changed": 1,
+   "deleted": 8,
+   "added": 25
+  },
+  "diff": "7098d2e3342087f3c00cdd1f269372b4237911f849bd5a7f34120c3fc261e4e5",
+  "reverts": "f4f2bbeaf489990e8f238f3b13118d7f989992fb9a504bc927261b98c4e4a2c5"
+ },
+ "vault-steps.md -> port-after.md": {
+  "stats": {
+   "equal": 1,
+   "format": 0,
+   "changed": 1,
+   "deleted": 8,
+   "added": 23
+  },
+  "diff": "3094f675e6dc2d4ffa28bd8559e6bf8bb757067d28ef1947ca32524c83414a0b",
+  "reverts": "0248d51e5df70c952ad3c91b97678c92ebd4795c92048b3fbcb79c4c51f43ff2"
+ },
+ "vault-steps.md -> port-before.md": {
+  "stats": {
+   "equal": 1,
+   "format": 0,
+   "changed": 2,
+   "deleted": 7,
+   "added": 21
+  },
+  "diff": "a70f6126a6d2d8cab63321c111e8a27636ecc67ce7d17aab4b87009720decff4",
+  "reverts": "796842f789458c8c5b5c736894cbd7e05511b11cfc0d1dad9a26b0d5b9f0c07c"
+ },
+ "vault-steps.md -> readme.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 10,
+   "added": 38
+  },
+  "diff": "b901392ec98b95fc0a6675b61e839196c405e5c1520957d10acb705d50ec91e9",
+  "reverts": "1d8ccea051c804880f876c660195a305b7e5303346ab3bd95da8231c1b6295cb"
+ },
+ "vault-steps.md -> vault-prose.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 10,
+   "added": 6
+  },
+  "diff": "d32a633606893c0fe02de947fcacb75ba0bb5ba6b016e5144bd0d4ee6b346ff1",
+  "reverts": "1ac07c2a44bcb04ba80df8f0de87417b9d7fa535a2afcbaea6df0299c8077961"
+ },
+ "vault-steps.md -> vault-tables.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 10,
+   "added": 6
+  },
+  "diff": "afdb9211dd685ded1dcef5ea3d44bb01a3574fa0dcd60f3a66aea86b8cd1fd3a",
+  "reverts": "29022271c60cc8e02702f65394db072aae1b3b4b7c2b76c2c48b4b348cfd9301"
+ },
+ "vault-tables.md -> edge-crlf.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 6,
+   "added": 5
+  },
+  "diff": "081c7ada687886280521644a0b42bce7a5c1bb529b29973eb3d64dbb91d786fa",
+  "reverts": "febc9fde7ec59601ab027979b5d7380d097c10416687dc5c588203967f40a611"
+ },
+ "vault-tables.md -> edge-empty.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 6,
+   "added": 0
+  },
+  "diff": "8968d1fe08c92468984774ffe02397decb0f7ec349e3620bcb6953d019a917ad",
+  "reverts": "2e63318fec8b8a2a652693f3df11c5fdba6045e9b0121a6c4c7b55cb4e0825a9"
+ },
+ "vault-tables.md -> edge-frontmatter-only.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 6,
+   "added": 0
+  },
+  "diff": "8968d1fe08c92468984774ffe02397decb0f7ec349e3620bcb6953d019a917ad",
+  "reverts": "7e2d95c12f8a214c09e5aa278a575d8eb080ce31b81fabf34d70e5f275e77b17"
+ },
+ "vault-tables.md -> edge-mixed.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 6,
+   "added": 16
+  },
+  "diff": "f6062a89a78f75c6f6ade2e7ceaff3cbcc6aea38bfc7d264500b62be24bd9944",
+  "reverts": "8187f036613f70d3d18f6ac6aeedf44947cd32b52b68f29e21c962777d21f932"
+ },
+ "vault-tables.md -> edge-unclosed-fence.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 6,
+   "added": 3
+  },
+  "diff": "f3038477f4df86359ecbd6640cb351f5e7001b812208070480e006d1c8a807c2",
+  "reverts": "f56fd1e0eb01290f02e587eeb90bbba0cca5bbb6d3b78d0d76281c271c6e754a"
+ },
+ "vault-tables.md -> origin-after.md": {
+  "stats": {
+   "equal": 1,
+   "format": 0,
+   "changed": 3,
+   "deleted": 2,
+   "added": 24
+  },
+  "diff": "2fac0543d5b8b6778b08afc1c58d9d2e3af1b1aca53a77121b497eab6d4def5b",
+  "reverts": "e6d5f4d26f876ef74ccb91d28f7c25bd229ae1bbaf224176506b0ba93088db03"
+ },
+ "vault-tables.md -> origin-before.md": {
+  "stats": {
+   "equal": 1,
+   "format": 0,
+   "changed": 3,
+   "deleted": 2,
+   "added": 23
+  },
+  "diff": "c13ca045d28761674157857da43c2ce2ac40712fcbd079d3e30d7aff22250487",
+  "reverts": "246986106678f8bfe8f7c1649679db8d893e5d5f9dfbb21b30ae0dd4b818b8c9"
+ },
+ "vault-tables.md -> port-after.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 4,
+   "deleted": 2,
+   "added": 21
+  },
+  "diff": "62a19ca56bd9845ac6ee473dac3f65e921fc6542c70363697d96efe5279cd664",
+  "reverts": "dcb95da968eff247daa1a10960bf5bc7c56616ee839a7c04d7287e4892118acd"
+ },
+ "vault-tables.md -> port-before.md": {
+  "stats": {
+   "equal": 0,
+   "format": 1,
+   "changed": 3,
+   "deleted": 2,
+   "added": 20
+  },
+  "diff": "69e0e2c0a36fd54919544dfdf0fdea32b9cc1f561d2ee088b8f2cddc475b1ab2",
+  "reverts": "5e1ebd1962ec0b8ffc45758949d85fcfb386617b6d97b3456eee125247803311"
+ },
+ "vault-tables.md -> readme.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 6,
+   "added": 38
+  },
+  "diff": "d9d97ffa312ec539b0eba8ffcfb6705a247b7d8041de1833e8f6ebc9b7463ebf",
+  "reverts": "a2854a80f7503e1faa6040acab7ec9a9d2c61c84b3ab797c970c88282855b01c"
+ },
+ "vault-tables.md -> vault-prose.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 6,
+   "added": 6
+  },
+  "diff": "f27f08bd9e5bcdc2252fc73e39c877426ea9f0f78bf3d5ed4680ae857dc86830",
+  "reverts": "d52f867c7fec9bb66aedc7e9024caedae7d8d15d2dd26ebeb651db83eddcedda"
+ },
+ "vault-tables.md -> vault-steps.md": {
+  "stats": {
+   "equal": 0,
+   "format": 0,
+   "changed": 0,
+   "deleted": 6,
+   "added": 10
+  },
+  "diff": "1b6c898d2a8c1dc678ca42b419be8006082af10a252afa12136515802d9d40e0",
+  "reverts": "2ba359d2984ae7f8143e22d2e377465e401fb0af492c24d4eee4ac2b7f368a6f"
+ }
+}
