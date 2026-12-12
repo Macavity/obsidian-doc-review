@@ -1,0 +1,34 @@
+import { describe, expect, it } from "vitest";
+import { isNote, parseNameStatus, parseWorktrees, worktreeLabel } from "./versions";
+
+describe("versions", () => {
+    it("parses worktrees, with a detached one and a bare entry skipped", () => {
+        const out = [
+            "worktree /repo\nHEAD aaa\nbranch refs/heads/main\n",
+            "worktree /repo-wt/feature\nHEAD bbb\nbranch refs/heads/feat/x\n",
+            "worktree /repo-wt/loose\nHEAD ccc\ndetached\n",
+            "worktree /repo.git\nbare\n",
+        ].join("\n");
+        expect(parseWorktrees(out)).toEqual([
+            { path: "/repo", branch: "main" },
+            { path: "/repo-wt/feature", branch: "feat/x" },
+            { path: "/repo-wt/loose", branch: null },
+        ]);
+        expect(parseWorktrees("")).toEqual([]);
+    });
+
+    it("parses name-status lines; unknown statuses count as modified", () => {
+        expect(parseNameStatus("M\ta.md\nA\tsub/b.md\nD\tc.md\nT\td.md\n\n")).toEqual([
+            { path: "a.md", status: "modified" },
+            { path: "sub/b.md", status: "added" },
+            { path: "c.md", status: "deleted" },
+            { path: "d.md", status: "modified" },
+        ]);
+    });
+
+    it("recognises notes and labels worktrees", () => {
+        expect([isNote("a.md"), isNote("A.MD"), isNote("a.png"), isNote("md")]).toEqual([true, true, false, false]);
+        expect(worktreeLabel({ path: "/x/repo-wt/feature", branch: "feat/x" })).toBe("Worktree feature [feat/x]");
+        expect(worktreeLabel({ path: "/x/loose/", branch: null })).toBe("Worktree loose [detached]");
+    });
+});

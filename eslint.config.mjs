@@ -305,6 +305,7 @@ export default defineConfig([
       "src/shared/fields.ts",
       "src/modules/settings/domain/validate.ts",
       "src/modules/compare/domain/commits.ts",
+      "src/modules/compare/domain/versions.ts",
       "src/modules/compare/domain/cssClasses.ts",
       "src/modules/compare/services/compareFailure.ts",
     ],
