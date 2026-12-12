@@ -6,15 +6,15 @@ description: Entry page of the Document Review documentation; names the page tha
 
 # Document Review docs
 
-Document Review is an Obsidian plugin (desktop only) that compares two versions of a Markdown note side by side, rendered. Setup, commands and the PR gate: [README](../README.md) and [CONTRIBUTING](../CONTRIBUTING.md).
+Document Review is an Obsidian plugin (desktop only) that reviews changes to a Markdown note side by side, rendered. Setup, commands and the PR gate: [README](../README.md) and [CONTRIBUTING](../CONTRIBUTING.md).
 
 ## Pages
 
 - [Values](values.md): the principles behind the plugin.
 - [Technical framework](technical-framework.md): architecture and tooling rules, and where each is enforced.
+- [Compare](compare.md): reviewing a branch or worktree, the changed-notes list, and the versions a comparison is built from.
 
 ## Planned, not yet written
 
 - Architecture overview (zones and import edges as built).
-- Module page: `compare` (diff engine, git gateway, UI).
 - Module page: `settings`.
