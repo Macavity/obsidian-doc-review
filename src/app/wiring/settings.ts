@@ -15,7 +15,8 @@ export async function startSettings(plugin: Plugin): Promise<SettingsWiring> {
     const wiring: SettingsWiring = {
         current: () => current,
         save: async (next) => {
-            current = next;
+            // same rules as for stored data: a cleared base branch falls back to its default
+            current = readSettings(next);
             await plugin.saveData(current);
             for (const listener of listeners) listener();
         },

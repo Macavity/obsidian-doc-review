@@ -16,4 +16,15 @@ describe("startSettings", () => {
         expect(plugin.data).toEqual({ headerButton: true, baseBranch: "develop" });
         expect(listener).toHaveBeenCalledTimes(1);
     });
+
+    it("normalises a saved base branch like a stored one", async () => {
+        const plugin = new Plugin({});
+        plugin.data = {};
+        const settings = await startSettings(plugin as unknown as ObsidianPlugin);
+        await settings.save({ headerButton: true, baseBranch: "  " });
+        expect(settings.current().baseBranch).toBe("main");
+        await settings.save({ headerButton: true, baseBranch: " develop " });
+        expect(settings.current().baseBranch).toBe("develop");
+        expect(plugin.data).toEqual({ headerButton: true, baseBranch: "develop" });
+    });
 });

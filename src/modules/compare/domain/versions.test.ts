@@ -17,6 +17,11 @@ describe("versions", () => {
         expect(parseWorktrees("")).toEqual([]);
     });
 
+    it("skips a worktree whose folder is gone", () => {
+        const out = "worktree /repo\nHEAD aaa\nbranch refs/heads/main\n\nworktree /gone\nHEAD ddd\nbranch refs/heads/old\nprunable gitdir file points to non-existent location\n";
+        expect(parseWorktrees(out)).toEqual([{ path: "/repo", branch: "main" }]);
+    });
+
     it("parses name-status lines; unknown statuses count as modified", () => {
         expect(parseNameStatus("M\ta.md\nA\tsub/b.md\nD\tc.md\nT\td.md\n\n")).toEqual([
             { path: "a.md", status: "modified" },

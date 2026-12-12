@@ -327,7 +327,7 @@ export class CompareView {
     }
 
     private async revertAll(): Promise<void> {
-        if (!(await this.confirm.ask("Revert all", "Replace the whole note with the left version?", "Revert all"))) return;
+        if (!(await this.confirm.ask("Revert all", `Replace the whole note in "${this.current.rightLabel}" with the version "${this.current.leftLabel}"?`, "Revert all"))) return;
         await this.write(this.current.before, "Reverted the whole note.");
     }
 

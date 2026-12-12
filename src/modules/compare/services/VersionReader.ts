@@ -55,8 +55,8 @@ export interface VersionRead {
     /** The note's repository and commits; null when the note is not in a git repository. */
     history(file: TFile): NoteHistory | null;
     /** Compares commit `left` with commit `right`, or with the current file when `right` is empty. */
-    load(file: TFile, left: string, right: string, leftHint?: string, rightHint?: string): Promise<Loaded>;
-    /** Like `load` against the current file, for a ref as the user types it (`HEAD~1`, a branch); empty `ref` means HEAD. */
+    load(file: TFile, left: string, right: string, leftHint?: string): Promise<Loaded>;
+    /** Like `load` against the current file, for a ref instead of a hash; empty `ref` means HEAD. */
     resolve(file: TFile, ref: string): Promise<Loaded>;
     /** What a note can be reviewed against (the vault's repository for null); null when not in a git repository. */
     counterparts(notePath: string | null): Counterpart[] | null;
@@ -118,7 +118,7 @@ export class VersionReader implements VersionRead {
         return { ...location, commits: this.commitsAt(location) };
     }
 
-    async load(file: TFile, left: string, right: string, leftHint?: string, rightHint?: string): Promise<Loaded> {
+    async load(file: TFile, left: string, right: string, leftHint?: string): Promise<Loaded> {
         try {
             const history = this.history(file);
             if (!history) return fail({ code: "not-in-repository" });
@@ -127,7 +127,7 @@ export class VersionReader implements VersionRead {
             const before = show(left);
             const after = right ? show(right) : await this.vault.read(file);
             if (before === after) return fail({ code: "identical" });
-            return { ok: true, comparison: this.comparison(file, history.commits, before, after, [left, right], [leftHint, rightHint]) };
+            return { ok: true, comparison: this.comparison(file, history.commits, before, after, [left, right], leftHint) };
         } catch (e) {
             return fail(failureOf(e));
         }
@@ -290,6 +290,8 @@ export class VersionReader implements VersionRead {
         ]);
         const changed: ChangedNote[] = [];
         for (const path of candidates) {
+            // git also names other files and, for a nested repository, a folder: only notes of the vault are read
+            if (!isNote(path) || vaultPathOf(path.replace(/\\/g, "/"), rel) === null) continue;
             const mine = this.git.readFile(this.git.pathIn(repo, path));
             const theirs = this.git.readFile(this.git.pathIn(worktree, path));
             if (mine === theirs) continue;
@@ -322,7 +324,7 @@ export class VersionReader implements VersionRead {
         before: string,
         after: string,
         [left, right]: [string, string],
-        [leftHint, rightHint]: [string | undefined, string | undefined],
+        leftHint: string | undefined,
     ): Comparison {
         return {
             title: file.basename,
@@ -331,7 +333,7 @@ export class VersionReader implements VersionRead {
             left: { kind: "commit", hash: left },
             right: right ? { kind: "commit", hash: right } : { kind: "file" },
             leftLabel: label(commits, left, leftHint),
-            rightLabel: right ? label(commits, right, rightHint) : "Current file",
+            rightLabel: right ? label(commits, right) : CURRENT_FILE,
             sourcePath: file.path,
             // only "a commit vs the current file" can be reverted
             target: right ? null : { kind: "vault", file },

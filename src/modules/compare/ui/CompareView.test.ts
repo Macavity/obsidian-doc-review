@@ -43,6 +43,8 @@ interface Setup {
     writes: string[];
     targets: EditTarget[];
     versions: VersionRead;
+    /** Texts of the confirmation dialogs shown. */
+    asked: string[];
 }
 
 function setup(c: Comparison, options: { outcome?: WriteOutcome | Error; confirm?: boolean; commits?: Commit[]; load?: Loaded } = {}): Setup {
@@ -66,10 +68,11 @@ function setup(c: Comparison, options: { outcome?: WriteOutcome | Error; confirm
         review: () => Promise.resolve({ ok: false, failure: { code: "identical" } }),
         changedNotes: () => Promise.resolve({ ok: false, failure: { code: "no-changed-notes" } }),
     };
-    const confirm = { ask: (): Promise<boolean> => Promise.resolve(options.confirm ?? true) };
+    const asked: string[] = [];
+    const confirm = { ask: (_title: string, text: string): Promise<boolean> => (asked.push(text), Promise.resolve(options.confirm ?? true)) };
     const actions = [{ label: "Extra", run: vi.fn() }];
     const view = new CompareView(root, c, scope as never, actions, renderer, versions, writer, confirm);
-    return { view, root, scope, writes, targets, versions };
+    return { view, root, scope, writes, targets, versions, asked };
 }
 
 const settle = (): Promise<void> => new Promise((r) => setTimeout(r, 0));
@@ -176,6 +179,13 @@ describe("CompareView", () => {
         buttonNamed(cancelled.root, "↩ Revert all").click();
         await settle();
         expect(cancelled.writes).toEqual([]);
+    });
+
+    it("names both sides before replacing the whole note", async () => {
+        const { root, asked } = setup({ ...comparison(BEFORE, AFTER), leftLabel: "Current file", rightLabel: "Worktree wt [feat/x]" });
+        buttonNamed(root, "↩ Revert all").click();
+        await settle();
+        expect(asked).toEqual(['Replace the whole note in "Worktree wt [feat/x]" with the version "Current file"?']);
     });
 
     it("offers no revert controls for two commits", () => {

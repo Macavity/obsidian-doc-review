@@ -34,7 +34,7 @@ The base branch is the setting `baseBranch` (default `main`). Column labels are 
 
 `src/modules/compare/services/VersionReader.ts`:
 
-- `Counterpart`: a `branch` or `worktree` version with its menu label (`Base branch (<name>)`, `Worktree <folder> [<branch>]`). `counterparts(notePath)` lists the base branch (only when the vault is not on it) and every other worktree of the note's repository. Empty list: the vault is on the base branch and no other worktree exists. `null`: not in a git repository.
+- `Counterpart`: a `branch` or `worktree` version with its menu label (`Base branch (<name>)`, `Worktree <folder> [<branch>]`). `counterparts(notePath)` lists the base branch (only when the vault is not on it) and every other worktree of the note's repository whose folder still exists (bare and prunable entries are skipped). Empty list: the vault is on the base branch and no other worktree exists. `null`: not in a git repository.
 - `EditTarget`: `vault` (a `TFile`) or `path` (absolute path of a file outside the vault). `target` is `null` when the proposal's file does not exist, so the comparison is read-only.
 - `Comparison`: title, `before`, `after`, `left`, `right`, `leftLabel`, `rightLabel`, `sourcePath` (for links and embeds), `target`, `history` (set in history mode only; it enables the version pickers), `cssClasses`.
 - A note missing on one side counts as empty text there. Missing on both sides is `not-in-version`; identical texts are `identical`.

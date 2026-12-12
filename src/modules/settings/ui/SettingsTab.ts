@@ -21,7 +21,7 @@ export class SettingsTab extends PluginSettingTab {
         return [
             {
                 name: "Compare button in note header",
-                desc: "Add a button to each note's header that opens the commit picker.",
+                desc: "Add a button to each note's header that reviews the note's changes.",
                 control: { type: "toggle", key: "headerButton" },
             },
             {

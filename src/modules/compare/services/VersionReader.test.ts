@@ -54,7 +54,7 @@ describe("VersionReader", () => {
         expect(loaded.ok && loaded.comparison.leftLabel).toMatch(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2} · init$/);
     });
 
-    it("compares two commits read-only, and names an outside ref by what was typed", async () => {
+    it("compares two commits read-only, and names a commit outside the note's history by its short hash", async () => {
         repo.write("committed.md", "# Two\n");
         repo.commit("second", "committed.md");
         const head = repo.git("rev-parse", "HEAD").trim();
@@ -66,13 +66,13 @@ describe("VersionReader", () => {
         const first = repo.git("rev-parse", "HEAD~2").trim();
         const second = repo.git("rev-parse", "HEAD").trim();
         const file = note("committed.md");
-        const other = await reader().load(file, first, second, "HEAD~2", "HEAD");
+        const other = await reader().load(file, first, second, "HEAD~2");
         expect(other.ok && other.comparison).toMatchObject({
             target: null,
             history: { file },
             left: { kind: "commit", hash: first },
             right: { kind: "commit", hash: second },
-            rightLabel: "HEAD",
+            rightLabel: second.slice(0, 10),
         });
         expect(other.ok && other.comparison.leftLabel).toMatch(/ · init$/);
     });
@@ -245,5 +245,41 @@ describe("review", () => {
         expect(await reader("main", undefined, "vault").changedNotes(base())).toEqual({ ok: true, notes: [{ path: "a.md", status: "added" }] });
         const loaded = await reader("main", undefined, "vault").review("a.md", base());
         expect(loaded.ok && loaded.comparison).toMatchObject({ before: "", after: "a\n", sourcePath: "a.md" });
+    });
+});
+
+describe("changed notes in real repositories", () => {
+    let wt: string;
+    beforeEach(() => {
+        wt = `${repo.dir}-wt`;
+        rmSync(join(repo.dir, "new.md"));
+    });
+    afterEach(() => rmSync(wt, { recursive: true, force: true }));
+
+    it("lists notes with non-ASCII names, against a worktree and against the base branch", async () => {
+        repo.write("Über uns.md", "a\n");
+        repo.commit("add umlaut", "Über uns.md");
+        repo.git("worktree", "add", "-b", "feat/x", wt);
+        writeFileSync(join(wt, "Über uns.md"), "b\n");
+        const [worktree] = reader().counterparts(null) ?? [];
+        if (!worktree) throw new Error("no counterpart");
+        expect(await reader().changedNotes(worktree)).toEqual({ ok: true, notes: [{ path: "Über uns.md", status: "modified" }] });
+        repo.git("checkout", "-q", "-b", "feat/y");
+        repo.write("Über uns.md", "c\n");
+        const base: Counterpart = { version: { kind: "branch", name: "main" }, label: "Base branch (main)" };
+        expect(await reader().changedNotes(base)).toEqual({ ok: true, notes: [{ path: "Über uns.md", status: "modified" }] });
+    });
+
+    it("looks only at notes of a worktree: a nested repository and other files do not break the list", async () => {
+        repo.git("worktree", "add", "-b", "feat/x", wt);
+        writeFileSync(join(wt, "committed.md"), "# there\n");
+        writeFileSync(join(wt, "image.png"), "p");
+        // git lists an untracked repository inside the worktree as a directory, not as its files
+        mkdirSync(join(wt, "nested"));
+        repo.git("init", "-q", join(wt, "nested"));
+        writeFileSync(join(wt, "nested", "inner.md"), "x\n");
+        const [worktree] = reader().counterparts(null) ?? [];
+        if (!worktree) throw new Error("no counterpart");
+        expect(await reader().changedNotes(worktree)).toEqual({ ok: true, notes: [{ path: "committed.md", status: "modified" }] });
     });
 });

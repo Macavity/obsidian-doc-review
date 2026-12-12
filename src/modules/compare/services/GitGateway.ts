@@ -14,9 +14,12 @@ const MAX_BUFFER = 64 << 20;
 /** How many commits of one note the history lists. */
 const LOG_LIMIT = "300";
 
+/** Without this, git prints a path with non-ASCII characters quoted and escaped ("\303\234ber.md"). */
+const PLAIN_PATHS = ["-c", "core.quotePath=false"];
+
 /** Runs git synchronously; on failure the thrown error carries git's `stderr`. */
 function git(args: readonly string[]): string {
-    return execFileSync("git", args, { encoding: "utf8", maxBuffer: MAX_BUFFER, stdio: ["ignore", "pipe", "pipe"] });
+    return execFileSync("git", [...PLAIN_PATHS, ...args], { encoding: "utf8", maxBuffer: MAX_BUFFER, stdio: ["ignore", "pipe", "pipe"] });
 }
 
 function isMissing(error: unknown): boolean {

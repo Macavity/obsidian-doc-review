@@ -25,7 +25,8 @@ const BRANCH_PREFIX = "refs/heads/";
 
 function parseWorktreeRecord(record: string): Worktree | null {
     const lines = record.split("\n").map((l) => l.trim());
-    if (lines.includes("bare")) return null;
+    // bare: no working tree; prunable: its folder is gone
+    if (lines.includes("bare") || lines.some((l) => l === "prunable" || l.startsWith("prunable "))) return null;
     const path = lines.find((l) => l.startsWith("worktree "))?.slice("worktree ".length);
     if (path === undefined) return null;
     const ref = lines.find((l) => l.startsWith("branch "))?.slice("branch ".length);
@@ -33,7 +34,7 @@ function parseWorktreeRecord(record: string): Worktree | null {
     return { path, branch };
 }
 
-/** Worktrees from `git worktree list --porcelain`; bare entries are skipped. */
+/** Worktrees from `git worktree list --porcelain`; bare entries and ones whose folder is gone are skipped. */
 export function parseWorktrees(output: string): Worktree[] {
     return output
         .split(/\n\s*\n/)

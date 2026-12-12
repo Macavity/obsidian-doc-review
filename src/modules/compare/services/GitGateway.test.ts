@@ -78,4 +78,15 @@ describe("GitGateway", () => {
     it("throws when reading something that is not a readable file", () => {
         expect(() => git.readFile(repo.dir)).toThrow();
     });
+
+    it("names notes with non-ASCII names as they are, in changes and in the history", () => {
+        repo.write("Über uns.md", "a\n");
+        repo.commit("add umlaut", "Über uns.md");
+        repo.git("branch", "base");
+        repo.write("Über uns.md", "b\n");
+        repo.write("Neu ä.md", "n\n");
+        expect(parseNameStatus(git.diffNames(repo.dir, "base", ""))).toEqual([{ path: "Über uns.md", status: "modified" }]);
+        expect(git.untracked(repo.dir, "").trim().split("\n")).toContain("Neu ä.md");
+        expect(parseLog(git.log(repo.dir, "Über uns.md"), "fallback.md")[0]?.path).toBe("Über uns.md");
+    });
 });
