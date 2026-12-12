@@ -1,6 +1,7 @@
 // Helpers of the compare specs: a git history inside the vault copy, opening a comparison, reading the compare view.
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { browser } from "@wdio/globals";
@@ -30,6 +31,37 @@ export function commitAll(message) {
     git("add", "--all");
     git("commit", "--quiet", "--message", message);
 }
+
+/** Branch of the vault's repository, created from the checked-out one. */
+export const checkoutNewBranch = (name) => git("checkout", "--quiet", "-b", name);
+
+/** Checks a branch out, throwing away what changed in the working tree (the spec rewrites its notes anyway). */
+export const checkoutBranch = (name) => git("checkout", "--quiet", "--force", name);
+
+/**
+ * A worktree of the vault's repository on a new branch, outside the vault folder. Returns its folder; `removeWorktree`
+ * takes it away again.
+ */
+export function addWorktree(branch) {
+    const base = mkdtempSync(join(tmpdir(), "doc-review-worktree-"));
+    const folder = join(base, "linked");
+    git("worktree", "add", "--quiet", "-b", branch, folder);
+    return folder;
+}
+
+export function removeWorktree(folder) {
+    git("worktree", "remove", "--force", folder);
+    rmSync(join(folder, ".."), { recursive: true, force: true });
+}
+
+/** Writes a file straight into a folder outside Obsidian (a worktree), creating its folders. */
+export function writeFileIn(folder, path, text) {
+    const target = join(folder, path);
+    mkdirSync(join(target, ".."), { recursive: true });
+    writeFileSync(target, text);
+}
+
+export const fileIn = (folder, path) => readFileSync(join(folder, path), "utf8");
 
 /** Writes the note through Obsidian, so its file cache knows the text at once. */
 export const writeNote = (path, text) => obsidianPage.write(path, text);

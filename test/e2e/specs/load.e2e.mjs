@@ -19,9 +19,14 @@ describe("load", () => {
         expect(existsSync(join(vaultPath(), ".obsidian", "plugins", "document-review", "data.json"))).toBe(true);
     });
 
-    it("registers its three commands", async () => {
+    it("registers its four commands", async () => {
         const ids = await browser.executeObsidian(({ app }) => Object.keys(app.commands.commands).filter((id) => id.startsWith("document-review:")).sort());
-        expect(ids).toEqual(["document-review:compare-two-versions", "document-review:compare-with-commit", "document-review:compare-with-last-commit"]);
+        expect(ids).toEqual([
+            "document-review:compare-with-commit",
+            "document-review:compare-with-last-commit",
+            "document-review:review-changed-notes",
+            "document-review:review-current-note",
+        ]);
     });
 
     it("comes back after Obsidian restarts", async () => {
