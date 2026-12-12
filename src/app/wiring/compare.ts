@@ -145,7 +145,7 @@ function compareViews(app: App, reader: VersionRead, git: GitGateway): CompareVi
 export function wireCompare(plugin: Plugin, settings: { current(): Readonly<Settings> }): CompareWiring {
     const { app } = plugin;
     const git = new GitGateway();
-    const reader = new VersionReader(git, app.vault, fullPaths(app.vault), app.metadataCache);
+    const reader = new VersionReader(git, app.vault, fullPaths(app.vault), app.metadataCache, () => settings.current().baseBranch);
     const views = compareViews(app, reader, git);
     const actions = new CompareActions(app, reader, views);
     plugin.registerView(COMPARE_VIEW_TYPE, (leaf) => new ComparePane(leaf, views, actions.takePending()));

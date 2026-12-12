@@ -13,6 +13,9 @@ describe("compare notices", () => {
         expect(failureText({ code: "no-commits" }, "new")).toBe('"new" has no commits in a git repository, so there is no version to compare with.');
         expect(failureText({ code: "not-in-version" }, "n")).toBe('"n" does not exist in that version, so there is nothing to compare with.');
         expect(failureText({ code: "identical" }, "n")).toBe("The two versions are identical.");
+        expect(failureText({ code: "no-base-branch", branch: "develop" }, "n")).toBe('Base branch "develop" does not exist. Set it in the Document Review settings.');
+        expect(failureText({ code: "nothing-to-review" }, "n")).toBe("Nothing to review: the vault is on the base branch and the repository has no other worktree.");
+        expect(failureText({ code: "no-changed-notes" }, "n")).toBe("No changed notes.");
         expect(failureText({ code: "git-failed", detail: "fatal: x" }, "n")).toBe("Compare failed: fatal: x");
     });
 

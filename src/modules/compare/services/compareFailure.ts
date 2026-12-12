@@ -6,6 +6,10 @@ export type CompareFailure =
     | { code: "no-commits" }
     | { code: "not-in-version" }
     | { code: "identical" }
+    /** The configured base branch does not exist in the repository. */
+    | { code: "no-base-branch"; branch: string }
+    | { code: "nothing-to-review" }
+    | { code: "no-changed-notes" }
     /** git refused (unknown ref, …): an expected outcome; `detail` is git's first line. */
     | { code: "git-failed"; detail: string }
     /** Anything else; the UI also logs `error`. */

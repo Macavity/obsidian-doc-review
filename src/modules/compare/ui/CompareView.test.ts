@@ -62,6 +62,9 @@ function setup(c: Comparison, options: { outcome?: WriteOutcome | Error; confirm
         history: () => (options.commits ? { repo: "/r", rel: "note.md", commits: options.commits } : null),
         load: () => Promise.resolve(options.load ?? { ok: false, failure: { code: "identical" } }),
         resolve: () => Promise.resolve({ ok: false, failure: { code: "identical" } }),
+        counterparts: () => null,
+        review: () => Promise.resolve({ ok: false, failure: { code: "identical" } }),
+        changedNotes: () => Promise.resolve({ ok: false, failure: { code: "no-changed-notes" } }),
     };
     const confirm = { ask: (): Promise<boolean> => Promise.resolve(options.confirm ?? true) };
     const actions = [{ label: "Extra", run: vi.fn() }];

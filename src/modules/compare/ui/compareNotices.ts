@@ -12,6 +12,12 @@ export function failureText(failure: CompareFailure, note: string): string {
             return `"${note}" does not exist in that version, so there is nothing to compare with.`;
         case "identical":
             return "The two versions are identical.";
+        case "no-base-branch":
+            return `Base branch "${failure.branch}" does not exist. Set it in the Document Review settings.`;
+        case "nothing-to-review":
+            return "Nothing to review: the vault is on the base branch and the repository has no other worktree.";
+        case "no-changed-notes":
+            return "No changed notes.";
         case "git-failed":
         case "unexpected":
             return `Compare failed: ${failure.detail}`;
