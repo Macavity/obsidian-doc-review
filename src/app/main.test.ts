@@ -10,7 +10,7 @@ describe("DocumentReviewPlugin", () => {
         await plugin.onload();
         const mock = plugin as unknown as MockPlugin;
         expect(mock.settingTabs).toHaveLength(1);
-        expect(mock.commands).toHaveLength(3);
+        expect(mock.commands).toHaveLength(4);
         await plugin.saveData({ headerButton: false });
         plugin.onunload();
     });

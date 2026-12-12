@@ -25,7 +25,8 @@ export function makeRepo(): TestRepo {
         },
         remove: () => rmSync(dir, { recursive: true, force: true }),
     };
-    git("init", "-q");
+    // a fixed branch name, whatever init.defaultBranch says on this machine
+    git("init", "-q", "-b", "main");
     repo.write("committed.md", "# One\n");
     repo.commit("init", "committed.md");
     repo.write("new.md", "# New\n");

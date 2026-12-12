@@ -56,8 +56,8 @@ export interface VersionRead {
     history(file: TFile): NoteHistory | null;
     /** Compares commit `left` with commit `right`, or with the current file when `right` is empty. */
     load(file: TFile, left: string, right: string, leftHint?: string, rightHint?: string): Promise<Loaded>;
-    /** Like `load`, for refs as the user types them (`HEAD~1`, a branch); empty `refA` means HEAD. */
-    resolve(file: TFile, refA: string, refB: string): Promise<Loaded>;
+    /** Like `load` against the current file, for a ref as the user types it (`HEAD~1`, a branch); empty `ref` means HEAD. */
+    resolve(file: TFile, ref: string): Promise<Loaded>;
     /** What a note can be reviewed against (the vault's repository for null); null when not in a git repository. */
     counterparts(notePath: string | null): Counterpart[] | null;
     /** Compares the note, by vault path, with its counterpart; a note missing on one side counts as empty there. */
@@ -133,16 +133,14 @@ export class VersionReader implements VersionRead {
         }
     }
 
-    async resolve(file: TFile, refA: string, refB: string): Promise<Loaded> {
+    async resolve(file: TFile, ref: string): Promise<Loaded> {
         try {
             const history = this.history(file);
             if (!history) return fail({ code: "not-in-repository" });
             // a note that was never committed has no version to compare with
             if (!history.commits.length) return fail({ code: "no-commits" });
-            const left = refA || "HEAD";
-            const leftHash = this.git.resolveCommit(history.repo, left);
-            const rightHash = refB ? this.git.resolveCommit(history.repo, refB) : "";
-            return await this.load(file, leftHash, rightHash, left, refB);
+            const left = ref || "HEAD";
+            return await this.load(file, this.git.resolveCommit(history.repo, left), "", left);
         } catch (e) {
             return fail(failureOf(e));
         }

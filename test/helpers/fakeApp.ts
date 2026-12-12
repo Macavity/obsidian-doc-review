@@ -1,12 +1,12 @@
 // In-memory stand-in for the parts of Obsidian's App the plugin wires: vault on disk, workspace with events.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Events, FileSystemAdapter, TFile } from "../__mocks__/obsidian";
 
 export type Leaf = { view: unknown; setViewState(state: { type: string }): Promise<void> };
 
 export interface FakeApp {
-    vault: { adapter: unknown; read(file: TFile): Promise<string>; process(file: TFile, fn: (data: string) => string): Promise<string> };
+    vault: { adapter: unknown; getAbstractFileByPath(path: string): TFile | null; read(file: TFile): Promise<string>; process(file: TFile, fn: (data: string) => string): Promise<string> };
     metadataCache: { getCache(): null };
     workspace: Events & {
         active: TFile | null;
@@ -51,6 +51,7 @@ export function createFakeApp(dir: string): FakeApp {
     return {
         vault: {
             adapter: new FileSystemAdapter(dir),
+            getAbstractFileByPath: (path) => (existsSync(join(dir, path)) ? noteFile(path) : null),
             read: (file) => Promise.resolve(readFileSync(join(dir, file.path), "utf8")),
             process: (_file, fn) => Promise.resolve(fn("")),
         },

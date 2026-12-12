@@ -84,7 +84,7 @@ export class Plugin {
     data: unknown = null;
     readonly settingTabs: unknown[] = [];
     readonly views = new Map<string, (leaf: unknown) => unknown>();
-    readonly commands: Array<{ id: string; name: string; checkCallback?: (checking: boolean) => boolean }> = [];
+    readonly commands: Array<{ id: string; name: string; checkCallback?: (checking: boolean) => boolean; callback?: () => void }> = [];
     readonly events: unknown[] = [];
 
     constructor(app: unknown) {

@@ -27,7 +27,7 @@ afterEach(() => repo.remove());
 
 describe("VersionReader", () => {
     it("reports a note that was never committed as having no commits", async () => {
-        expect(await reader().resolve(note("new.md"), "HEAD", "")).toEqual({ ok: false, failure: { code: "no-commits" } });
+        expect(await reader().resolve(note("new.md"), "HEAD")).toEqual({ ok: false, failure: { code: "no-commits" } });
     });
 
     it("reports a note missing from the requested commit, not git's error", async () => {
@@ -38,7 +38,7 @@ describe("VersionReader", () => {
     it("compares a committed note with the current file", async () => {
         repo.write("committed.md", "# One changed\n");
         const file = note("committed.md");
-        const loaded = await reader("main", { cssclasses: ["wide"] }).resolve(file, "HEAD", "");
+        const loaded = await reader("main", { cssclasses: ["wide"] }).resolve(file, "HEAD");
         expect(loaded.ok && loaded.comparison).toMatchObject({
             title: "committed",
             before: "# One\n",
@@ -57,7 +57,8 @@ describe("VersionReader", () => {
     it("compares two commits read-only, and names an outside ref by what was typed", async () => {
         repo.write("committed.md", "# Two\n");
         repo.commit("second", "committed.md");
-        const loaded = await reader().resolve(note("committed.md"), "", "HEAD");
+        const head = repo.git("rev-parse", "HEAD").trim();
+        const loaded = await reader().load(note("committed.md"), head, head);
         expect(loaded).toEqual({ ok: false, failure: { code: "identical" } });
         // a commit that leaves the note alone is outside its history
         repo.write("other.md", "# Other\n");
@@ -65,7 +66,7 @@ describe("VersionReader", () => {
         const first = repo.git("rev-parse", "HEAD~2").trim();
         const second = repo.git("rev-parse", "HEAD").trim();
         const file = note("committed.md");
-        const other = await reader().resolve(file, "HEAD~2", "HEAD");
+        const other = await reader().load(file, first, second, "HEAD~2", "HEAD");
         expect(other.ok && other.comparison).toMatchObject({
             target: null,
             history: { file },
@@ -77,11 +78,11 @@ describe("VersionReader", () => {
     });
 
     it("reports git errors and notes outside a repository", async () => {
-        expect(await reader().resolve(note("committed.md"), "nope", "")).toMatchObject({ ok: false, failure: { code: "git-failed" } });
+        expect(await reader().resolve(note("committed.md"), "nope")).toMatchObject({ ok: false, failure: { code: "git-failed" } });
         const outside = new VersionReader(new GitGateway(), { read: () => Promise.resolve(""), getAbstractFileByPath: () => null }, { getFullPath: () => "/nonexistent/x.md" }, { getCache: () => null }, () => "main");
         expect(outside.history(note("x.md"))).toBeNull();
         expect(await outside.load(note("x.md"), "HEAD", "")).toEqual({ ok: false, failure: { code: "not-in-repository" } });
-        expect(await outside.resolve(note("x.md"), "HEAD", "")).toEqual({ ok: false, failure: { code: "not-in-repository" } });
+        expect(await outside.resolve(note("x.md"), "HEAD")).toEqual({ ok: false, failure: { code: "not-in-repository" } });
     });
 
     it("lists no commits when git log fails", () => {
