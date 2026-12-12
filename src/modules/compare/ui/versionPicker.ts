@@ -1,18 +1,9 @@
-// Column headers that name the versions, and pickers to switch them in place.
+// Pickers in the column headers to switch the compared versions in place.
 import type { Commit } from "../domain/commits";
-import type { VersionName } from "../services/VersionReader";
 
 export type Side = "left" | "right";
 
-const LABEL_SUBJECT = 30;
 const OPTION_SUBJECT = 46;
-
-/** A side's name in the column header. */
-export function versionLabel(version: VersionName | null): string {
-    if (!version) return "Current file";
-    const { commit } = version;
-    return commit ? `${commit.date} · ${commit.subject.slice(0, LABEL_SUBJECT)}` : version.ref;
-}
 
 const optionText = (c: Commit): string => `${c.date} · ${c.subject.slice(0, OPTION_SUBJECT)} · ${c.hash.slice(0, 7)}`;
 

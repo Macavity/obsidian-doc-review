@@ -135,8 +135,8 @@ function registerFileMenu(plugin: Plugin, actions: CompareActions): void {
 }
 
 /** The compare views, built on the reader, the writer and Obsidian's renderer. */
-function compareViews(app: App, reader: VersionRead): CompareViews {
-    const writer = new NoteWriter(app.vault);
+function compareViews(app: App, reader: VersionRead, git: GitGateway): CompareViews {
+    const writer = new NoteWriter(app.vault, git);
     const renderer: MarkdownRendering = { render: (markdown, el, sourcePath, component) => MarkdownRenderer.render(app, markdown, el, sourcePath, component) };
     const confirm: Confirmation = { ask: (title, text, okText) => ConfirmModal.ask(app, title, text, okText) };
     return { open: (root, comparison, scope, toolbar) => new CompareView(root, comparison, scope, toolbar, renderer, reader, writer, confirm) };
@@ -144,8 +144,9 @@ function compareViews(app: App, reader: VersionRead): CompareViews {
 
 export function wireCompare(plugin: Plugin, settings: { current(): Readonly<Settings> }): CompareWiring {
     const { app } = plugin;
-    const reader = new VersionReader(new GitGateway(), app.vault, fullPaths(app.vault), app.metadataCache);
-    const views = compareViews(app, reader);
+    const git = new GitGateway();
+    const reader = new VersionReader(git, app.vault, fullPaths(app.vault), app.metadataCache);
+    const views = compareViews(app, reader, git);
     const actions = new CompareActions(app, reader, views);
     plugin.registerView(COMPARE_VIEW_TYPE, (leaf) => new ComparePane(leaf, views, actions.takePending()));
     registerCommands(plugin, actions);

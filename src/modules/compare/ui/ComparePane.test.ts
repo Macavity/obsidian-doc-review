@@ -6,7 +6,7 @@ import { ComparePane, COMPARE_VIEW_TYPE } from "./ComparePane";
 import type { CompareView, CompareViews } from "./CompareView";
 
 const leaf = {} as WorkspaceLeaf;
-const start = { title: "note", file: new TFile() } as Comparison;
+const start = { title: "note", history: { file: new TFile() } } as Comparison;
 
 describe("ComparePane", () => {
     it("shows the comparison it was opened with", async () => {

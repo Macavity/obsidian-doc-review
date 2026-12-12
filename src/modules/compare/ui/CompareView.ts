@@ -1,16 +1,17 @@
 // The comparison itself, shared by the modal and the separate window.
-import { Component, Notice, type Scope } from "obsidian";
+import { Component, Notice, type Scope, type TFile } from "obsidian";
 import type { Block } from "../domain/blocks";
 import { diffDocs, type DiffResult, type DiffRow, type DiffStats, type RowType } from "../domain/diff";
 import { MARK_CLASS } from "../domain/marks";
 import { applyReverts, type RevertPick } from "../domain/reverts";
 import type { NoteWriter } from "../services/NoteWriter";
+import type { Version } from "../domain/versions";
 import type { Comparison, VersionRead } from "../services/VersionReader";
 import { showFailure } from "./compareNotices";
 import { jumpIndex, type JumpMemory } from "./jump";
 import { layoutRows } from "./rowLayout";
 import { addTableRowTools } from "./tableRowTools";
-import { addVersionPicker, versionLabel } from "./versionPicker";
+import { addVersionPicker } from "./versionPicker";
 
 export interface MarkdownRendering {
     render(markdown: string, el: HTMLElement, sourcePath: string, component: Component): Promise<void>;
@@ -94,6 +95,11 @@ function sideOf(block: Block | null, marked: string, plain: boolean): SideConten
     return block ? { block, markdown: plain ? block.text : marked } : null;
 }
 
+/** A side's value in a version picker: the commit hash, or "" for the current file. */
+function pickerValue(version: Version): string {
+    return version.kind === "commit" ? version.hash : "";
+}
+
 export class CompareView {
     private component = new Component();
     private result: DiffResult;
@@ -163,8 +169,8 @@ export class CompareView {
         legend.appendText(" ");
         legend.createSpan({ cls: MARK_CLASS.added, text: "Added" });
         const head = this.root.createDiv("doc-review-compare__header");
-        const left = head.createDiv({ text: versionLabel(this.current.leftVersion) });
-        const right = head.createDiv({ text: versionLabel(this.current.rightVersion) });
+        const left = head.createDiv({ text: this.current.leftLabel });
+        const right = head.createDiv({ text: this.current.rightLabel });
         this.addPickers(left, right);
         return [stats, this.root.createDiv("doc-review-compare__body")];
     }
@@ -181,7 +187,7 @@ export class CompareView {
         addButton(nav, "↑ Previous", "Previous change (P)", () => this.jump(-1));
         addButton(nav, "↓ Next", "Next change (N)", () => this.jump(1));
         for (const a of this.actions) addButton(nav, a.label, null, a.run);
-        if (!this.current.editable) return;
+        if (!this.current.target) return;
         addButton(nav, "↩ Revert selected", "Revert the checked blocks to the left version", () => {
             void this.revert([...this.picked].map((i) => ({ i })));
         });
@@ -192,18 +198,21 @@ export class CompareView {
 
     /** Switch versions in place: left any commit, right the current file or any commit. */
     private addPickers(left: HTMLElement, right: HTMLElement): void {
-        const commits = this.versions.history(this.current.file)?.commits ?? [];
+        const { history, target, title } = this.current;
+        if (!history) return;
+        const commits = this.versions.history(history.file)?.commits ?? [];
         if (!commits.length) return;
-        const { leftRef, rightRef, editable } = this.current;
-        addVersionPicker(left, "left", leftRef, commits, null, (v) => this.switchTo(v, rightRef));
-        addVersionPicker(right, "right", rightRef, commits, editable ? "Reverting edits this file" : null, (v) => this.switchTo(leftRef, v));
+        const leftValue = pickerValue(this.current.left);
+        const rightValue = pickerValue(this.current.right);
+        const pick = (l: string, r: string): Promise<boolean> => this.switchTo(history.file, title, l, r);
+        addVersionPicker(left, "left", leftValue, commits, null, (v) => pick(v, rightValue));
+        addVersionPicker(right, "right", rightValue, commits, target ? "Reverting edits this file" : null, (v) => pick(leftValue, v));
     }
 
-    private async switchTo(left: string, right: string): Promise<boolean> {
-        const { file } = this.current;
+    private async switchTo(file: TFile, title: string, left: string, right: string): Promise<boolean> {
         const loaded = await this.versions.load(file, left, right);
         if (!loaded.ok) {
-            showFailure(loaded.failure, file.basename);
+            showFailure(loaded.failure, title);
             return false;
         }
         this.reload(loaded.comparison);
@@ -268,7 +277,7 @@ export class CompareView {
         this.renderSide(rightCell, rightMd, sideOf(r.right, r.rightMd, plain), r, idx);
         if (!no) return;
         el.createDiv({ cls: "doc-review-row__number", text: `#${no}` });
-        if (this.current.editable) this.addRevertTools(el, r.right ? rightCell : leftCell, idx);
+        if (this.current.target) this.addRevertTools(el, r.right ? rightCell : leftCell, idx);
     }
 
     /** Same container classes as Reading view, so theme and plugin styles for tables, headings, lists and callouts apply. */
@@ -281,8 +290,8 @@ export class CompareView {
             cell.addClass("doc-review-row__cell--empty");
             return;
         }
-        void this.renderer.render(side.markdown, markdownEl, this.current.file.path, this.component).then(() => {
-            if (side.block.kind !== "table" || !this.current.editable || !row.tableRows) return;
+        void this.renderer.render(side.markdown, markdownEl, this.current.sourcePath, this.component).then(() => {
+            if (side.block.kind !== "table" || !this.current.target || !row.tableRows) return;
             addTableRowTools(cell, markdownEl, row.tableRows, (pair) => void this.revert([{ i: idx, pair }]));
         });
     }
@@ -323,8 +332,10 @@ export class CompareView {
     }
 
     private async write(text: string, done: string): Promise<void> {
+        const { target } = this.current;
+        if (!target) return;
         try {
-            const outcome = await this.writer.replace(this.current.file, this.current.after, text);
+            const outcome = await this.writer.replace(target, this.current.after, text);
             if (outcome === "stale") {
                 new Notice("Revert failed: the file changed after the comparison was opened; close it and compare again");
                 return;

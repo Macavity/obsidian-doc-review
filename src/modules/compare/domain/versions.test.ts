@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isNote, parseNameStatus, parseWorktrees, worktreeLabel } from "./versions";
+import { commitLabel, isNote, parseNameStatus, parseWorktrees, worktreeLabel } from "./versions";
 
 describe("versions", () => {
     it("parses worktrees, with a detached one and a bare entry skipped", () => {
@@ -30,5 +30,12 @@ describe("versions", () => {
         expect([isNote("a.md"), isNote("A.MD"), isNote("a.png"), isNote("md")]).toEqual([true, true, false, false]);
         expect(worktreeLabel({ path: "/x/repo-wt/feature", branch: "feat/x" })).toBe("Worktree feature [feat/x]");
         expect(worktreeLabel({ path: "/x/loose/", branch: null })).toBe("Worktree loose [detached]");
+    });
+
+    it("labels a commit by date and cut subject, or falls back without one", () => {
+        const c = { hash: "abc", date: "2026-03-02 09:00", author: "A", subject: "A rather long subject line", path: "a.md" };
+        expect(commitLabel(c, "HEAD", 8)).toBe("2026-03-02 09:00 · A rather");
+        expect(commitLabel(c, "HEAD", 99)).toBe("2026-03-02 09:00 · A rather long subject line");
+        expect(commitLabel(undefined, "HEAD~1", 8)).toBe("HEAD~1");
     });
 });

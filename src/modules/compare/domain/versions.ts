@@ -1,4 +1,5 @@
 // Versions a note can be compared with, and parsers for the git output that describes them.
+import type { Commit } from "./commits";
 
 /** One side of a comparison. */
 export type Version =
@@ -63,4 +64,9 @@ export function isNote(path: string): boolean {
 export function worktreeLabel(w: Worktree): string {
     const name = w.path.split("/").filter((s) => s !== "").pop() ?? w.path;
     return `Worktree ${name} [${w.branch ?? "detached"}]`;
+}
+
+/** Display name of a commit: `<date> · <subject>` with the subject cut to `max` characters, or `fallback` without a commit. */
+export function commitLabel(commit: Commit | undefined, fallback: string, max: number): string {
+    return commit ? `${commit.date} · ${commit.subject.slice(0, max)}` : fallback;
 }

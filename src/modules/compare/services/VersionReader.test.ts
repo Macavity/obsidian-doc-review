@@ -33,17 +33,21 @@ describe("VersionReader", () => {
 
     it("compares a committed note with the current file", async () => {
         repo.write("committed.md", "# One changed\n");
-        const loaded = await reader({ cssclasses: ["wide"] }).resolve(note("committed.md"), "HEAD", "");
+        const file = note("committed.md");
+        const loaded = await reader({ cssclasses: ["wide"] }).resolve(file, "HEAD", "");
         expect(loaded.ok && loaded.comparison).toMatchObject({
             title: "committed",
             before: "# One\n",
             after: "# One changed\n",
-            editable: true,
-            rightRef: "",
-            rightVersion: null,
+            left: { kind: "commit", hash: repo.git("rev-parse", "HEAD").trim() },
+            right: { kind: "file" },
+            rightLabel: "Current file",
+            sourcePath: "committed.md",
+            target: { kind: "vault", file },
+            history: { file },
             cssClasses: ["wide"],
         });
-        expect(loaded.ok && loaded.comparison.leftVersion).toMatchObject({ ref: "HEAD", commit: { subject: "init" } });
+        expect(loaded.ok && loaded.comparison.leftLabel).toMatch(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2} · init$/);
     });
 
     it("compares two commits read-only, and names an outside ref by what was typed", async () => {
@@ -51,9 +55,21 @@ describe("VersionReader", () => {
         repo.commit("second", "committed.md");
         const loaded = await reader().resolve(note("committed.md"), "", "HEAD");
         expect(loaded).toEqual({ ok: false, failure: { code: "identical" } });
-        const first = repo.git("rev-parse", "HEAD~1").trim();
-        const other = await reader().resolve(note("committed.md"), "HEAD~1", "HEAD");
-        expect(other.ok && other.comparison).toMatchObject({ editable: false, leftRef: first, leftVersion: { ref: "HEAD~1" } });
+        // a commit that leaves the note alone is outside its history
+        repo.write("other.md", "# Other\n");
+        repo.commit("unrelated", "other.md");
+        const first = repo.git("rev-parse", "HEAD~2").trim();
+        const second = repo.git("rev-parse", "HEAD").trim();
+        const file = note("committed.md");
+        const other = await reader().resolve(file, "HEAD~2", "HEAD");
+        expect(other.ok && other.comparison).toMatchObject({
+            target: null,
+            history: { file },
+            left: { kind: "commit", hash: first },
+            right: { kind: "commit", hash: second },
+            rightLabel: "HEAD",
+        });
+        expect(other.ok && other.comparison.leftLabel).toMatch(/ · init$/);
     });
 
     it("reports git errors and notes outside a repository", async () => {

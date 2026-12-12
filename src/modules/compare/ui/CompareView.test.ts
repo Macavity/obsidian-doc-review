@@ -3,7 +3,7 @@ import { MarkdownRenderer, Notice, Scope } from "../../../../test/__mocks__/obsi
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Commit } from "../domain/commits";
 import type { WriteOutcome } from "../services/NoteWriter";
-import type { Comparison, Loaded, VersionRead } from "../services/VersionReader";
+import type { Comparison, EditTarget, Loaded, VersionRead } from "../services/VersionReader";
 import { CompareView, statText } from "./CompareView";
 
 const file = Object.assign(new TFile(), { path: "note.md", basename: "note" });
@@ -14,12 +14,13 @@ function comparison(before: string, after: string, editable = true): Comparison 
         title: "note",
         before,
         after,
-        file,
-        editable,
-        leftRef: "c1",
-        rightRef: editable ? "" : "c2",
-        leftVersion: { commit: commit("c1", "first"), ref: "HEAD" },
-        rightVersion: editable ? null : { commit: null, ref: "main" },
+        left: { kind: "commit", hash: "c1" },
+        right: editable ? { kind: "file" } : { kind: "commit", hash: "c2" },
+        leftLabel: "2026-03-02 09:00 · first",
+        rightLabel: editable ? "Current file" : "main",
+        sourcePath: "note.md",
+        target: editable ? { kind: "vault", file } : null,
+        history: { file },
         cssClasses: ["wide"],
     };
 }
@@ -27,13 +28,20 @@ function comparison(before: string, after: string, editable = true): Comparison 
 const BEFORE = ["# Title", "one", "two", "three", "four", "five", "six", "Old line here.", "| a | b |\n| --- | --- |\n| 1 | 2 |"].join("\n\n");
 const AFTER = ["# Title", "one", "two", "three", "four", "five", "six", "New line here.", "| a | b |\n| --- | --- |\n| 1 | 3 |"].join("\n\n");
 
-const renderer = { render: (md: string, el: HTMLElement, _src: string, _c: Component): Promise<void> => MarkdownRenderer.render(null, md, el) };
+const sourcePaths: string[] = [];
+const renderer = {
+    render: (md: string, el: HTMLElement, src: string, _c: Component): Promise<void> => {
+        sourcePaths.push(src);
+        return MarkdownRenderer.render(null, md, el);
+    },
+};
 
 interface Setup {
     view: CompareView;
     root: HTMLElement;
     scope: Scope;
     writes: string[];
+    targets: EditTarget[];
     versions: VersionRead;
 }
 
@@ -41,9 +49,11 @@ function setup(c: Comparison, options: { outcome?: WriteOutcome | Error; confirm
     const root = document.body.createDiv();
     const scope = new Scope();
     const writes: string[] = [];
+    const targets: EditTarget[] = [];
     const writer = {
-        replace: (_f: TFile, _expected: string, text: string): Promise<WriteOutcome> => {
+        replace: (target: EditTarget, _expected: string, text: string): Promise<WriteOutcome> => {
             if (options.outcome instanceof Error) return Promise.reject(options.outcome);
+            targets.push(target);
             writes.push(text);
             return Promise.resolve(options.outcome ?? "written");
         },
@@ -56,7 +66,7 @@ function setup(c: Comparison, options: { outcome?: WriteOutcome | Error; confirm
     const confirm = { ask: (): Promise<boolean> => Promise.resolve(options.confirm ?? true) };
     const actions = [{ label: "Extra", run: vi.fn() }];
     const view = new CompareView(root, c, scope as never, actions, renderer, versions, writer, confirm);
-    return { view, root, scope, writes, versions };
+    return { view, root, scope, writes, targets, versions };
 }
 
 const settle = (): Promise<void> => new Promise((r) => setTimeout(r, 0));
@@ -75,6 +85,7 @@ const toggle = (root: HTMLElement, label: string): HTMLInputElement => {
 afterEach(() => {
     document.body.empty();
     Notice.shown.length = 0;
+    sourcePaths.length = 0;
 });
 
 describe("CompareView", () => {
@@ -168,6 +179,38 @@ describe("CompareView", () => {
         const { root } = setup(comparison(BEFORE, AFTER, false));
         expect(root.querySelector(".doc-review-row__tools")).toBeNull();
         expect(Array.from(root.querySelectorAll("button")).map((b) => b.textContent)).toEqual(["↑ Previous", "↓ Next", "Extra"]);
+    });
+
+    it("offers no revert controls and no edit hint without a target", () => {
+        const { root } = setup({ ...comparison(BEFORE, AFTER), target: null }, { commits: [commit("c1", "first")] });
+        expect(root.querySelector(".doc-review-row__tools")).toBeNull();
+        expect(root.querySelector(".doc-review-row__pick")).toBeNull();
+        expect(root.querySelectorAll(".doc-review-version-picker__select")).toHaveLength(2);
+        expect(root.querySelector(".doc-review-version-picker__hint")).toBeNull();
+    });
+
+    it("shows the labels without pickers when there is no history", () => {
+        const c: Comparison = { ...comparison(BEFORE, AFTER), leftLabel: "Branch main", rightLabel: "Worktree wt [feat]", history: null };
+        const { root } = setup(c, { commits: [commit("c1", "first")] });
+        expect(root.querySelector(".doc-review-version-picker__select")).toBeNull();
+        expect(root.querySelector(".doc-review-compare__header")?.textContent).toBe("Branch mainWorktree wt [feat]");
+    });
+
+    it("reverts into a file outside the vault through its path target", async () => {
+        const target: EditTarget = { kind: "path", fullPath: "/wt/note.md" };
+        const { root, targets, writes } = setup({ ...comparison(BEFORE, AFTER), target, history: null });
+        root.querySelector<HTMLButtonElement>(".doc-review-row__tools button")?.click();
+        await settle();
+        expect(targets).toEqual([target]);
+        expect(targets[0]).toBe(target);
+        expect(writes[0]).toContain("Old line here.");
+    });
+
+    it("renders for the comparison's source path", async () => {
+        setup({ ...comparison(BEFORE, AFTER), sourcePath: "folder/source.md" });
+        await settle();
+        expect(sourcePaths.length).toBeGreaterThan(0);
+        expect(new Set(sourcePaths)).toEqual(new Set(["folder/source.md"]));
     });
 
     it("reverts one table row from the hover button", async () => {

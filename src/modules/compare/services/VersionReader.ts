@@ -2,32 +2,31 @@
 import type { MetadataCache, TFile, Vault } from "obsidian";
 import { parseLog, type Commit } from "../domain/commits";
 import { cssClassesOf } from "../domain/cssClasses";
+import { commitLabel, type Version } from "../domain/versions";
 import { failureOf, type CompareFailure } from "./compareFailure";
 import type { GitGateway, RepoLocation } from "./GitGateway";
 
-/** Everything a compare view shows. Only "a commit vs the current file" is `editable` (can be reverted). */
+/** Where a revert writes: a vault note, or a file outside the vault by its absolute path. */
+export type EditTarget = { kind: "vault"; file: TFile } | { kind: "path"; fullPath: string };
+
+/** Everything a compare view shows. */
 export interface Comparison {
     title: string;
     before: string;
     after: string;
-    /** The note; written to when reverting. */
-    file: TFile;
-    editable: boolean;
-    /** Commit hash of the left side. */
-    leftRef: string;
-    /** Commit hash of the right side; empty for the current file. */
-    rightRef: string;
-    /** How the sides are named; `right` is null for the current file. */
-    leftVersion: VersionName;
-    rightVersion: VersionName | null;
+    left: Version;
+    right: Version;
+    /** How the sides are named in the column headers; "Current file" for the file on disk. */
+    leftLabel: string;
+    rightLabel: string;
+    /** Vault path the Markdown is rendered for (links, embeds). */
+    sourcePath: string;
+    /** Where reverts are written; null when the comparison is read-only. */
+    target: EditTarget | null;
+    /** The note whose history the version pickers list; null hides the pickers. */
+    history: { file: TFile } | null;
     /** The note's `cssclasses`, so both columns render like the note. */
     cssClasses: string[];
-}
-
-/** A side's version: its commit when the note's history has it, else the ref as the user typed it (or a short hash). */
-export interface VersionName {
-    commit: Commit | null;
-    ref: string;
 }
 
 export type Loaded = { ok: true; comparison: Comparison } | { ok: false; failure: CompareFailure };
@@ -54,8 +53,15 @@ export interface VersionRead {
 
 const fail = (failure: CompareFailure): Loaded => ({ ok: false, failure });
 
-function versionName(commits: readonly Commit[], hash: string, hint?: string): VersionName {
-    return { commit: commits.find((c) => c.hash === hash) ?? null, ref: hint || hash.slice(0, 10) };
+const LABEL_SUBJECT = 30;
+
+/** A commit's name: its date and subject when the note's history has it, else the ref as typed (or a short hash). */
+function label(commits: readonly Commit[], hash: string, hint?: string): string {
+    return commitLabel(
+        commits.find((c) => c.hash === hash),
+        hint || hash.slice(0, 10),
+        LABEL_SUBJECT,
+    );
 }
 
 export class VersionReader implements VersionRead {
@@ -126,12 +132,14 @@ export class VersionReader implements VersionRead {
             title: file.basename,
             before,
             after,
-            file,
-            editable: !right,
-            leftRef: left,
-            rightRef: right,
-            leftVersion: versionName(commits, left, leftHint),
-            rightVersion: right ? versionName(commits, right, rightHint) : null,
+            left: { kind: "commit", hash: left },
+            right: right ? { kind: "commit", hash: right } : { kind: "file" },
+            leftLabel: label(commits, left, leftHint),
+            rightLabel: right ? label(commits, right, rightHint) : "Current file",
+            sourcePath: file.path,
+            // only "a commit vs the current file" can be reverted
+            target: right ? null : { kind: "vault", file },
+            history: { file },
             cssClasses: cssClassesOf(this.metadata.getCache(file.path)?.frontmatter),
         };
     }
