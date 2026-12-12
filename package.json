@@ -1,0 +1,13 @@
+{
+  "name": "document-review",
+  "version": "0.1.0",
+  "description": "",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs && node --check main.js",
+    "test": "npm run build && node --test test/"
+  },
+  "author": "Macavity",
+  "license": "MIT"
+}
