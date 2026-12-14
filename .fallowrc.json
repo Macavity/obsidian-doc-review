@@ -14,10 +14,20 @@
     },
     "health": {
         "maxCrap": 30,
+        "ignore": [
+            "src/modules/compare/ui/mermaidWidth.css"
+        ],
         "coverage": "coverage/coverage-final.json"
     },
     "rules": {
-        "css-dead-surface": "off"
+        "css-dead-surface": "off",
+        "css-selector-complexity": "error",
+        "css-duplicate-block": "error",
+        "css-token-drift": "error",
+        "css-broken-reference": "error",
+        "weakened-tests": "error",
+        "added-suppression": "error",
+        "test-only-branch": "error"
     },
     "audit": {
         "gate": "new-only"

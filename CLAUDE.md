@@ -9,7 +9,7 @@ Obsidian plugin (id `document-review`, desktop only). Compares two versions of a
 - `pnpm lint` / `pnpm lint:fix` – eslint-disable check, dead-CSS/BEM check, Stylelint, ESLint
 - `pnpm test` – vitest + happy-dom; also writes Istanbul coverage to `coverage/`, which fallow reads for CRAP scores. Missing coverage, not refactoring, is the usual fix for a CRAP finding.
 - `pnpm quality` – fallow full-repo analysis (dead code, dupes, complexity, zone boundaries)
-- `pnpm quality:audit` – fallow audit of changed files vs `main`; also runs in CI
+- `pnpm quality:audit` – fallow audit of everything the branch changes against `origin/main`, the comparison CI makes; also runs in CI
 - `pnpm check` – typecheck + lint + test + quality
 - `pnpm vault:link-test`, `pnpm vault:open`, `pnpm vault:reset`, `pnpm reload` – try the build in `doc-review-test-vault/` (see CONTRIBUTING.md). The Obsidian CLI scripts only ever target that vault.
 - `pnpm smoke` – integration check: WebdriverIO specs (`test/e2e/specs/`) drive a real Obsidian in a Docker container, on a temporary copy of `doc-review-test-vault/` that each spec turns into a git repository of its own; no window opens. Needs a Docker engine. **macOS:** Colima (`colima start --cpu 4 --memory 8`); the smoke always uses the Docker context `colima` when it exists. Never start Docker Desktop for the smoke on macOS. The first run builds an image and downloads Obsidian; offline, reuse what a sibling project already has: `SMOKE_IMAGE=<its image> SMOKE_CACHE_VOLUME=<its cache volume> pnpm smoke`. One spec: `pnpm smoke --spec test/e2e/specs/<name>.e2e.mjs`. Screenshots land in `test/e2e/screenshots/` (git-ignored); look at them after a change to the UI.
@@ -17,7 +17,7 @@ Obsidian plugin (id `document-review`, desktop only). Compares two versions of a
 - **Gate before every PR** (no git or agent hook): `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm quality:audit`, `pnpm build`, `pnpm smoke`. While implementing, the gate of a task or phase is typecheck, lint and test; a spec you wrote or changed runs alone (`--spec`). `pnpm smoke` in full runs once, before the PR.
 - **Behaviour is proven, not assumed.** Before code is moved, rewritten or deleted, tests must pin what it does; after the change the same tests must pass. Never delete a source file whose behaviour is not covered by a test that ran against it. A UI change is checked in the smoke, with its screenshots looked at.
 - `src/modules/compare/domain/parity.test.ts` holds the diff engine to the output of the JavaScript engine it was ported from (`__fixtures__/parity.golden.json`, written by `scripts/parity-golden.mjs` from the original source). A deliberate change to the engine's output needs the user's approval; the golden file is never regenerated from this repo's own build.
-- `pnpm quality:audit` exits 0 with advisories open: its "Styling" section is only a warning locally, but CI posts it on the PR. Before a PR, read that section, not just the exit code.
+- Every finding of `pnpm quality:audit` is fixed before the PR, whatever its severity; styling and test findings fail the command. "It was there before" and "it is only minor" are no reasons to leave one. A finding that cannot be fixed goes to the user as a proposed exception.
 
 ## Architecture rules
 

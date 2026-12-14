@@ -144,23 +144,19 @@ span.doc-review-added {
 }
 
 /* Wide content: tables at content width, diagrams at natural size, scrolling inside the column (the body loses its `--wide` class while "Fit wide content" is on) */
-.doc-review-compare__body--wide .doc-review-row__markdown table {
+.doc-review-compare__body--wide table {
     width: max-content;
     min-width: 100%;
     max-width: none;
 }
 
-.doc-review-compare__body--wide .doc-review-row__markdown td,
-.doc-review-compare__body--wide .doc-review-row__markdown th {
+.doc-review-compare__body--wide td,
+.doc-review-compare__body--wide th {
     max-width: 30em;
     min-width: 3em;
 }
 
-.doc-review-compare__body--wide .mermaid svg {
-    max-width: none !important;
-}
-
-.doc-review-compare__body--wide .doc-review-row__markdown .mermaid {
+.doc-review-compare__body--wide .mermaid {
     overflow: visible;
 }
 

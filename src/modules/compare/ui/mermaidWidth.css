@@ -1,0 +1,4 @@
+/* Mermaid caps its diagram with an inline max-width: only !important shows it at natural size while the body is wide */
+.doc-review-compare__body--wide .mermaid svg {
+    max-width: none !important;
+}

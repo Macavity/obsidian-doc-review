@@ -12,7 +12,7 @@
         "test": "vitest run --coverage",
         "test:watch": "vitest",
         "quality": "fallow",
-        "quality:audit": "fallow audit",
+        "quality:audit": "fallow audit --base origin/main",
         "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm quality",
         "lint": "node scripts/check-eslint-disables.mjs && node scripts/check-css-classes.mjs && stylelint \"src/**/*.css\" && eslint . --max-warnings 0",
         "lint:bot": "node test/lint/bot-lint.mjs",
