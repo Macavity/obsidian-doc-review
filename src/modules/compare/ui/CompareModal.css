@@ -24,20 +24,16 @@
     top: var(--doc-review-modal-top);
 }
 
+/* A resized dialog carries an inline width and height: minimum and maximum win over both */
 .doc-review-modal.doc-review-modal--maximized {
     position: fixed;
     margin: 0;
     left: 0;
     top: 0;
-    width: 100vw !important;
-    height: 100vh !important;
+    min-width: 100vw;
+    max-width: 100vw;
+    min-height: 100vh;
+    max-height: 100vh;
     border-radius: 0;
     resize: none;
-}
-
-.doc-review-modal__content {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-height: 0;
 }

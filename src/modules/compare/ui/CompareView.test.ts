@@ -127,10 +127,11 @@ describe("CompareView", () => {
         format.checked = true;
         format.dispatchEvent(new Event("change"));
         expect(root.querySelectorAll(".doc-review-row--format")).toHaveLength(1);
-        const fit = toggle(root, "Fit wide content");
-        fit.checked = true;
-        fit.dispatchEvent(new Event("change"));
-        expect(root.querySelector(".doc-review-compare__body--fitted")).not.toBeNull();
+        expect(root.querySelector(".doc-review-compare__body--wide")).not.toBeNull();
+        const fitToggle = toggle(root, "Fit wide content");
+        fitToggle.checked = true;
+        fitToggle.dispatchEvent(new Event("change"));
+        expect(root.querySelector(".doc-review-compare__body--wide")).toBeNull();
     });
 
     it("marks added and removed blocks with an empty other column", () => {

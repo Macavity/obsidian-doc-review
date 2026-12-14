@@ -162,7 +162,7 @@ export class CompareView {
             this.showFormat = on;
             this.draw(false);
         });
-        this.addToggle(bar, "Fit wide content", false, (on) => this.body.toggleClass("doc-review-compare__body--fitted", on));
+        this.addToggle(bar, "Fit wide content", false, (on) => this.body.toggleClass("doc-review-compare__body--wide", !on));
         this.addNavigation(bar.createDiv("doc-review-compare__navigation"));
         const legend = bar.createSpan({ cls: "doc-review-compare__legend" });
         legend.createSpan({ cls: MARK_CLASS.removed, text: "Removed" });
@@ -172,7 +172,7 @@ export class CompareView {
         const left = head.createDiv({ text: this.current.leftLabel });
         const right = head.createDiv({ text: this.current.rightLabel });
         this.addPickers(left, right);
-        return [stats, this.root.createDiv("doc-review-compare__body")];
+        return [stats, this.root.createDiv({ cls: ["doc-review-compare__body", "doc-review-compare__body--wide"] })];
     }
 
     private addToggle(bar: HTMLElement, label: string, on: boolean, change: (on: boolean) => void): void {

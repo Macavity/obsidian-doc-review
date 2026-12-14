@@ -22,7 +22,6 @@ export class CompareModal extends Modal {
 
     override onOpen(): void {
         this.modalEl.addClass("doc-review-modal");
-        this.contentEl.addClass("doc-review-modal__content");
         this.titleEl.setText(this.start.title || "Compare");
         this.titleEl.addClass("doc-review-modal__title");
         this.titleEl.setAttr(

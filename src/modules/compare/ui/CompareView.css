@@ -72,11 +72,11 @@
     scrollbar-width: thin;
 }
 
-.doc-review-row__cell .doc-review-row__markdown > *:first-child {
+.doc-review-row__markdown > :first-child {
     margin-top: 2px;
 }
 
-.doc-review-row__cell .doc-review-row__markdown > *:last-child {
+.doc-review-row__markdown > :last-child {
     margin-bottom: 2px;
 }
 
@@ -143,23 +143,24 @@ span.doc-review-added {
     border-radius: 2px;
 }
 
-/* Wide content: tables at content width, diagrams at natural size, scrolling inside the column ("Fit wide content" turns this off) */
-.doc-review-compare__body:not(.doc-review-compare__body--fitted) .doc-review-row__markdown table {
+/* Wide content: tables at content width, diagrams at natural size, scrolling inside the column (the body loses its `--wide` class while "Fit wide content" is on) */
+.doc-review-compare__body--wide .doc-review-row__markdown table {
     width: max-content;
     min-width: 100%;
     max-width: none;
 }
 
-.doc-review-compare__body:not(.doc-review-compare__body--fitted) .doc-review-row__markdown :is(td, th) {
+.doc-review-compare__body--wide .doc-review-row__markdown td,
+.doc-review-compare__body--wide .doc-review-row__markdown th {
     max-width: 30em;
     min-width: 3em;
 }
 
-.doc-review-compare__body:not(.doc-review-compare__body--fitted) .doc-review-row__markdown .mermaid svg {
+.doc-review-compare__body--wide .mermaid svg {
     max-width: none !important;
 }
 
-.doc-review-compare__body:not(.doc-review-compare__body--fitted) .doc-review-row__markdown .mermaid {
+.doc-review-compare__body--wide .doc-review-row__markdown .mermaid {
     overflow: visible;
 }
 
@@ -201,7 +202,7 @@ span.doc-review-added {
         opacity 0.15s ease;
 }
 
-.doc-review-compare button:active:not(:disabled) {
+.doc-review-compare button:active {
     transform: scale(0.94);
     filter: brightness(0.9);
 }
