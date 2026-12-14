@@ -1,13 +1,70 @@
 {
-  "name": "document-review",
-  "version": "0.1.0",
-  "description": "",
-  "main": "main.js",
-  "private": true,
-  "scripts": {
-    "build": "node build.mjs && node --check main.js",
-    "test": "npm run build && node --test test/"
-  },
-  "author": "Macavity",
-  "license": "MIT"
+    "name": "obsidian-doc-review",
+    "version": "0.1.0",
+    "description": "Compare two versions of a Markdown note side by side, rendered.",
+    "main": "dist/main.js",
+    "type": "module",
+    "private": true,
+    "scripts": {
+        "dev": "node esbuild.config.mjs",
+        "build": "tsc && node esbuild.config.mjs build",
+        "typecheck": "tsc",
+        "test": "vitest run --coverage",
+        "test:watch": "vitest",
+        "quality": "fallow",
+        "quality:audit": "fallow audit --base origin/main",
+        "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm quality",
+        "lint": "node scripts/check-eslint-disables.mjs && node scripts/check-css-classes.mjs && stylelint \"src/**/*.css\" && eslint . --max-warnings 0",
+        "lint:bot": "node test/lint/bot-lint.mjs",
+        "lint:fix": "node scripts/check-eslint-disables.mjs && node scripts/check-css-classes.mjs && stylelint \"src/**/*.css\" --fix && eslint . --max-warnings 0 --fix",
+        "version": "node version-bump.mjs && git add manifest.json versions.json",
+        "vault:link": "node scripts/vault-link.mjs",
+        "vault:link-test": "node scripts/vault-link.mjs --test",
+        "vault:open": "node scripts/vault-open.mjs",
+        "vault:reset": "node scripts/vault-reset.mjs",
+        "reload": "node scripts/reload.mjs",
+        "smoke": "pnpm build && node scripts/smoke-docker.mjs",
+        "smoke:native": "pnpm build && WDIO_ONE_INSTANCE=1 wdio run ./wdio.conf.mjs"
+    },
+    "author": "Macavity",
+    "license": "MIT",
+    "devDependencies": {
+        "@eslint/json": "^0.14.0",
+        "@types/mocha": "^10.0.10",
+        "@types/node": "^22",
+        "@typescript-eslint/parser": "^8.50.1",
+        "@vitest/coverage-istanbul": "5.0.3",
+        "@wdio/cli": "^10.2.0",
+        "@wdio/globals": "^10.2.0",
+        "@wdio/local-runner": "^10.2.0",
+        "@wdio/mocha-framework": "^10.2.0",
+        "esbuild": "0.25.5",
+        "eslint": "^9.39.1",
+        "eslint-plugin-import-x": "4.18.1",
+        "eslint-plugin-obsidianmd": "^0.6.0",
+        "fallow": "3.34.0",
+        "globals": "14.0.0",
+        "happy-dom": "^21.0.4",
+        "mocha": "^12.0.3",
+        "obsidian": "1.16.0",
+        "stylelint": "^18.0.0",
+        "stylelint-config-standard": "^41.0.0",
+        "typescript": "5.8.3",
+        "typescript-eslint": "^8.50.1",
+        "vitest": "^5.0.3",
+        "wdio-obsidian-reporter": "^3.5.0",
+        "wdio-obsidian-service": "^3.5.0"
+    },
+    "packageManager": "pnpm@10.20.0",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Macavity/obsidian-doc-review.git"
+    },
+    "bugs": {
+        "url": "https://github.com/Macavity/obsidian-doc-review/issues"
+    },
+    "homepage": "https://github.com/Macavity/obsidian-doc-review#readme",
+    "engines": {
+        "node": ">=22"
+    }
 }

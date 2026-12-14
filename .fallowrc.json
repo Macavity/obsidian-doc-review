@@ -1,0 +1,165 @@
+{
+    "$schema": "./node_modules/fallow/schema.json",
+    "entry": [
+        "src/app/main.ts",
+        "src/styles/index.css",
+        "esbuild.config.mjs",
+        "version-bump.mjs"
+    ],
+    "typeAware": {
+        "enabled": true
+    },
+    "duplicates": {
+        "minOccurrences": 2
+    },
+    "health": {
+        "maxCrap": 30,
+        "ignore": [
+            "src/modules/compare/ui/mermaidWidth.css"
+        ],
+        "coverage": "coverage/coverage-final.json"
+    },
+    "rules": {
+        "css-dead-surface": "off",
+        "css-selector-complexity": "error",
+        "css-duplicate-block": "error",
+        "css-token-drift": "error",
+        "css-broken-reference": "error",
+        "weakened-tests": "error",
+        "added-suppression": "error",
+        "test-only-branch": "error"
+    },
+    "audit": {
+        "gate": "new-only"
+    },
+    "boundaries": {
+        "zones": [
+            {
+                "name": "obsidian-mock",
+                "patterns": [
+                    "test/__mocks__/obsidian.ts"
+                ]
+            },
+            {
+                "name": "test-helpers",
+                "patterns": [
+                    "test/**"
+                ]
+            },
+            {
+                "name": "tooling",
+                "patterns": [
+                    "*.mjs",
+                    "vitest.config.ts"
+                ]
+            },
+            {
+                "name": "styles",
+                "patterns": [
+                    "src/styles/**"
+                ]
+            },
+            {
+                "name": "app",
+                "patterns": [
+                    "src/app/**"
+                ]
+            },
+            {
+                "name": "shared",
+                "patterns": [
+                    "src/shared/**"
+                ]
+            },
+            {
+                "name": "settings",
+                "patterns": [
+                    "src/modules/settings/**"
+                ]
+            },
+            {
+                "name": "compare",
+                "patterns": [
+                    "src/modules/compare/**"
+                ]
+            }
+        ],
+        "rules": [
+            {
+                "from": "test-helpers",
+                "allow": [
+                    "obsidian-mock"
+                ]
+            },
+            {
+                "from": "tooling",
+                "allow": [
+                    "obsidian-mock"
+                ]
+            },
+            {
+                "from": "styles",
+                "allow": [
+                    "app",
+                    "compare",
+                    "settings"
+                ]
+            },
+            {
+                "from": "app",
+                "allow": [
+                    "settings",
+                    "compare",
+                    "shared",
+                    "test-helpers",
+                    "obsidian-mock"
+                ]
+            },
+            {
+                "from": "obsidian-mock",
+                "allow": []
+            },
+            {
+                "from": "shared",
+                "allow": [
+                    "test-helpers",
+                    "obsidian-mock"
+                ]
+            },
+            {
+                "from": "settings",
+                "allow": [
+                    "shared",
+                    "test-helpers",
+                    "obsidian-mock"
+                ]
+            },
+            {
+                "from": "compare",
+                "allow": [
+                    "shared",
+                    "test-helpers",
+                    "obsidian-mock"
+                ],
+                "allowTypeOnly": [
+                    "settings"
+                ]
+            }
+        ],
+        "coverage": {
+            "requireAllFiles": true
+        }
+    },
+    "ignoreDependencies": [
+        "@wdio/globals",
+        "@wdio/local-runner",
+        "@wdio/mocha-framework",
+        "mocha",
+        "wdio-obsidian-service"
+    ],
+    "ignorePatterns": [
+        "scripts/**",
+        "test/e2e/**",
+        "test/lint/**"
+    ]
+}

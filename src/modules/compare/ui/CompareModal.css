@@ -1,0 +1,39 @@
+/* Compare modal: large, movable, resizable */
+.doc-review-modal {
+    width: 96vw;
+    max-width: none;
+    height: 92vh;
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+    resize: both;
+    overflow: hidden;
+    min-width: 600px;
+    min-height: 360px;
+}
+
+.doc-review-modal .doc-review-modal__title {
+    cursor: move;
+    user-select: none;
+}
+
+.doc-review-modal.doc-review-modal--moved {
+    position: fixed;
+    margin: 0;
+    left: var(--doc-review-modal-left);
+    top: var(--doc-review-modal-top);
+}
+
+/* A resized dialog carries an inline width and height: minimum and maximum win over both */
+.doc-review-modal.doc-review-modal--maximized {
+    position: fixed;
+    margin: 0;
+    left: 0;
+    top: 0;
+    min-width: 100vw;
+    max-width: 100vw;
+    min-height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+    resize: none;
+}

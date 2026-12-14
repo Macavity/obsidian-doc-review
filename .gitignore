@@ -1,3 +1,49 @@
-node_modules/
+# vscode
+.vscode 
+
+# Intellij
+*.iml
+.idea
+
+# npm
+node_modules
+
+# Build output (main.js plus copied manifest.json/styles.css).
+# Uploaded to GitHub releases instead.
+dist/
+
+# Exclude sourcemaps
+*.map
+
+# smoke screenshots (SMOKE_OUT default)
+test/e2e/screenshots/
+
+# obsidian
 data.json
-main.js
+
+# Exclude macOS Finder (System Explorer) View States
+.DS_Store
+
+# Reference materials
+.ref/
+
+# Local plans and specs (not versioned)
+.claude/plans/
+.claude/specs/
+
+# test vault
+doc-review-test-vault/.obsidian/plugins/
+doc-review-test-vault/.obsidian/themes/
+doc-review-test-vault/.obsidian/workspace*.json
+doc-review-test-vault/.obsidian/cache
+doc-review-test-vault/.trash/
+.claude/state.md
+.claude/worktrees
+.fallow/
+coverage/
+
+# Design inputs (not part of the plugin)
+*.zip
+
+# Agent session memory (local)
+session-log.md
